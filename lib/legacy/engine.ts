@@ -616,7 +616,7 @@ const CLOSINGS = [
   "Ready to sort out {pestl} in {loc}? Call or WhatsApp {phone}, or book a free inspection online — we’ll confirm a convenient time.",
   "Book your free inspection for {svcl} in {loc} today. We’ll inspect, explain and quote in writing before starting any work.",
   "Don’t wait for {pestl} in {loc} to spread to the rest of the building. A free inspection is the quickest way to know exactly what you’re dealing with.",
-  "Talk to a technician about {svcl} in {loc}: call or WhatsApp {phone}, Monday to Saturday, 9 am to 9 pm.",
+  "Talk to a technician about {svcl} in {loc}: call or WhatsApp {phone}, every day, 9 am to 9 pm.",
 ];
 const COST_TEMPLATES = [
   "The cost of {svcl} in {loc} depends on the size of the property, how widespread the activity is and whether you choose a one-time visit or an annual plan. We confirm a fixed price in writing after a free inspection.",
@@ -649,7 +649,7 @@ const LOCAL_FAQS: ((c: LocalFaqContext) => FaqItem)[] = [
   (c) => ({ question: `Do shops, offices and restaurants in ${c.loc} get ${c.svcl}?`, answer: `Yes. Commercial sites in ${c.loc} can book one-time treatment or a scheduled programme with service reports, with visits planned outside working hours where possible.` }),
   (c) => ({ question: `What should I do before the technician arrives in ${c.loc}?`, answer: `${c.family.preparation.slice(0, 2).join(" ")} Your technician will confirm anything else when the visit is booked.` }),
   (c) => ({ question: `Is there a warranty on ${c.svcl} in ${c.loc}?`, answer: `Yes. Your service period depends on the plan you choose and is written on the service report. If activity returns within that period, we re-treat at no extra cost.` }),
-  (c) => ({ question: `How do I book ${c.svcl} in ${c.loc}?`, answer: `Call or WhatsApp +91 94246 66660 (Monday to Saturday, 9 am to 9 pm) or use the booking form on this page. Mention ${c.loc} and the problem you’re seeing.` }),
+  (c) => ({ question: `How do I book ${c.svcl} in ${c.loc}?`, answer: `Call or WhatsApp +91 94246 66660 (every day, 9 am to 9 pm) or use the booking form on this page. Mention ${c.loc} and the problem you’re seeing.` }),
 ];
 
 function factValue(family: Family, labels: string[]) {

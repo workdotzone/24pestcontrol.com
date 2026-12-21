@@ -26,7 +26,7 @@ export async function GET() {
     `- Head office: ${SITE.address.streetAddress}, ${SITE.address.addressLocality} ${SITE.address.postalCode}, ${SITE.address.addressRegion}, India`,
     `- Phone / WhatsApp: ${SITE.phone}`,
     `- Email: ${SITE.email}`,
-    `- Hours: Monday–Saturday, 9:00–21:00 IST`,
+    `- Hours: Every day (Monday–Sunday), 9:00–21:00 IST`,
     `- Areas served: ${SITE.areaServed.join(", ")}`,
     "- Approach: inspection first, CIB&RC-registered products used per label, odourless gel/bait methods indoors where possible, written warranty per plan",
     ...(stats.count > 0 ? [`- Customer rating on website: ${stats.average.toFixed(1)}/5 from ${stats.count} published reviews`] : []),

@@ -4,6 +4,7 @@ Website of **24 Pest Control**: pest control for homes, housing societies and bu
 
 - Office: 301, Regency Tower, Linking Road, Andheri West, Mumbai 400053
 - Phone / WhatsApp: +91 94246 66660
+- Hours: every day, 9 am – 9 pm
 - Business details used across the site live in one place: [`lib/site.ts`](lib/site.ts)
 
 This is a rebuild of the live site (Next.js 16, React 19, Tailwind CSS 4). The original source code could not be
@@ -58,5 +59,4 @@ and the business details checklist.
 Still to do before the site can rank well:
 
 - Rewrite service and area text in 24 Pest Control's own words (much of it is shared with another website).
-- Confirm opening hours (set in `lib/site.ts`, currently 9 am – 9 pm).
 - Move images to 24 Pest Control's own ImageKit account.

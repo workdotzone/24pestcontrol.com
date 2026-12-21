@@ -351,7 +351,7 @@ export default async function LegacyPage({ params }: Props) {
           <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-xl sm:p-7">
             <p className="text-sm font-bold uppercase tracking-wider text-green-700">Free inspection</p>
             <p className="mt-1 text-xl font-bold text-gray-900">{loc ? `Book in ${loc.name}` : "Talk to a technician"}</p>
-            <p className="mt-2 text-sm text-gray-600">Fixed written quote before any work starts. Mon–Sat, 9 am – 9 pm.</p>
+            <p className="mt-2 text-sm text-gray-600">Fixed written quote before any work starts. All days, 9 am – 9 pm.</p>
             <div className="mt-5 space-y-3">
               <a href={SITE.phoneHref} className="flex w-full items-center justify-center gap-2 rounded-xl border border-green-200 bg-green-50 py-3.5 font-bold text-green-800 hover:bg-green-100"><PhoneCall size={18} aria-hidden="true" /> {SITE.phoneDisplay}</a>
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3.5 font-bold text-white hover:brightness-95"><MessageCircle size={18} aria-hidden="true" /> WhatsApp us</a>

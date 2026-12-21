@@ -74,7 +74,7 @@ export default function ContactPage() {
           <div className="lg:col-span-2 space-y-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-green-100 text-green-700 rounded-md font-semibold text-sm mb-4">
-                <ShieldCheck size={18} /> Mon–Sat, 9 am – 9 pm
+                <ShieldCheck size={18} /> All days, 9 am – 9 pm
               </div>
               <h2 className="text-3xl font-bold text-gray-900 mb-4">Contact Information</h2>
               <p className="text-gray-600 mb-8 leading-relaxed">
@@ -132,7 +132,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-bold text-gray-900 text-lg mb-1">Business Hours</h3>
                   <p className="text-gray-600 text-sm">
-                    Monday – Saturday: 9:00 am – 9:00 pm
+                    Monday – Sunday: 9:00 am – 9:00 pm
                   </p>
                 </div>
               </div>

@@ -19,11 +19,18 @@
         "telephone": "+91-94246-66660",
         "contactType": "customer service",
         "areaServed": "IN",
-        "availableLanguage": ["English", "Hindi", "Marathi"]
+        "availableLanguage": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ]
       }
     },
     {
-      "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+      "@type": [
+        "LocalBusiness",
+        "HomeAndConstructionBusiness"
+      ],
       "@id": "https://24pestcontrol.com/#localbusiness",
       "name": "24 Pest Control",
       "url": "https://24pestcontrol.com/",
@@ -50,17 +57,36 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "07:00",
-          "closes": "19:00"
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
         }
       ],
       "areaServed": [
-        { "@type": "City", "name": "Mumbai" },
-        { "@type": "City", "name": "Thane" },
-        { "@type": "City", "name": "Navi Mumbai" }
+        {
+          "@type": "City",
+          "name": "Mumbai"
+        },
+        {
+          "@type": "City",
+          "name": "Thane"
+        },
+        {
+          "@type": "City",
+          "name": "Navi Mumbai"
+        }
       ],
-      "parentOrganization": { "@id": "https://24pestcontrol.com/#organization" }
+      "parentOrganization": {
+        "@id": "https://24pestcontrol.com/#organization"
+      }
     }
   ]
 }

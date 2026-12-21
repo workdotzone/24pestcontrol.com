@@ -11,7 +11,7 @@ Confirmed by the owner on 21 Dec 2026. Use these exact details **everywhere**: t
 | Phone link | `tel:+919424666660` |
 | Website | https://24pestcontrol.com |
 | Email | jitendra.gupta700@gmail.com (chosen by the owner, 21 Dec 2026; ecofriendlypests.com also lists this address) |
-| Hours | Mon–Sat 7:00 am – 7:00 pm ⚠️ *confirm: the .in site says 7am–7pm, the .com site says 9am–9pm* |
+| Hours | Every day (Mon–Sun) 9:00 am – 9:00 pm ✅ *confirmed by the owner, 21 Dec 2026* |
 | Map pin | 19.1363, 72.8277 (from the .in site; match it to the Google Business Profile pin) |
 | Areas served | Mumbai, Thane, Navi Mumbai |
 
@@ -35,7 +35,7 @@ Confirmed by the owner on 21 Dec 2026. Use these exact details **everywhere**: t
 - Head office: 301, Regency Tower, Linking Road, Andheri West, Mumbai 400053, Maharashtra, India
 - Phone / WhatsApp: +91 94246 66660
 - Email: jitendra.gupta700@gmail.com
-- Hours: Monday–Saturday, 7:00–19:00 IST
+- Hours: Every day (Monday–Sunday), 9:00–21:00 IST
 - Areas served: Mumbai, Thane, Navi Mumbai
 - Approach: inspection first, CIB&RC-registered products used per label, written warranty per plan
 ```

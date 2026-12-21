@@ -419,7 +419,7 @@ export default async function ServicePage({ params }: Props) {
                 Book online <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-4 text-center text-xs text-gray-500">Mon–Sat, 9 am – 9 pm</p>
+            <p className="mt-4 text-center text-xs text-gray-500">All days, 9 am – 9 pm</p>
           </div>
 
           {otherServices.length > 0 && (

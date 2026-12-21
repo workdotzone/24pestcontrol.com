@@ -46,7 +46,7 @@ export default function LeadForm({ services, source = "Homepage Hero" }: { servi
       <div className="rounded-xl border border-green-200 bg-green-50 p-6 text-center text-green-800" role="status" aria-live="polite">
         <CheckCircle2 size={40} className="mx-auto mb-2 text-green-600" aria-hidden="true" />
         <p className="text-lg font-bold">Request received!</p>
-        <p className="text-sm">Our team will call you shortly (Mon–Sat, 9 am – 9 pm).</p>
+        <p className="text-sm">Our team will call you shortly (All days, 9 am – 9 pm).</p>
         <button type="button" onClick={() => setStatus("idle")} className="mt-4 text-sm font-semibold text-green-700 underline">
           Send another request
         </button>

@@ -34,8 +34,8 @@ export const SITE = {
   addressLine: "301, Regency Tower, Linking Road, Andheri West, Mumbai, Maharashtra 400053",
   geo: { latitude: 19.1363, longitude: 72.8277 },
   areaServed: ["Mumbai", "Thane", "Navi Mumbai", "Mira Road", "Bhayandar", "Vasai", "Virar", "Pune"],
-  // Confirm with the owner: the old .in site listed 7am–7pm, the previous .com site 9am–9pm.
-  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "21:00" },
+  // Confirmed by the owner (21 Dec 2026): 9 am – 9 pm, all seven days.
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "21:00" },
   // Add real profile URLs here (Google Business Profile, Justdial, Facebook, Instagram, LinkedIn).
   // Only real, owned profiles belong in sameAs — leave empty rather than linking to generic home pages.
   sameAs: [] as string[],

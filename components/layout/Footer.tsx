@@ -127,7 +127,7 @@ export default async function Footer({ services, locations }: { services: NavLin
               </p>
               <p className="flex items-center gap-3">
                 <Clock className="shrink-0 text-[#90B800]" size={18} aria-hidden="true" />
-                <span>Mon–Sat, 9:00 am – 9:00 pm</span>
+                <span>All days, 9:00 am – 9:00 pm</span>
               </p>
             </address>
           </div>
