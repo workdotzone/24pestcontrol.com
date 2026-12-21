@@ -1,20 +1,62 @@
-# 24pestcontrol.com: SEO work
+# 24pestcontrol.com
 
-SEO audit, plans and ready-made fixes for **24 Pest Control** (https://24pestcontrol.com).
+Website of **24 Pest Control**: pest control for homes, housing societies and businesses in Mumbai, Thane and Navi Mumbai.
 
-## Start here
-| File | What it is |
-|---|---|
-| [`seo/COM-FULL-AUDIT-2026-12-21.md`](seo/COM-FULL-AUDIT-2026-12-21.md) | Full SEO audit of 24pestcontrol.com (21 Dec 2026), checked against Google's December 2026 core and spam updates |
-| [`seo/SEPARATION-PLAN.md`](seo/SEPARATION-PLAN.md) | How to make 24 Pest Control clearly separate from Eco-Friendly Pests |
-| [`seo/business-details/BUSINESS-DETAILS.md`](seo/business-details/BUSINESS-DETAILS.md) | Official name, address, phone and email to use everywhere |
-| [`seo/business-details/schema-24pestcontrol.json`](seo/business-details/schema-24pestcontrol.json) | Ready Organization and LocalBusiness JSON-LD |
-| [`seo/in-to-com-redirects.csv`](seo/in-to-com-redirects.csv) | 301 map from all 3,621 24pestcontrol.in URLs to 24pestcontrol.com |
-| [`seo/com-audit-2026-12-21/`](seo/com-audit-2026-12-21) | Page-by-page crawl data (pages.csv, links.csv, summary.json) |
+- Office: 301, Regency Tower, Linking Road, Andheri West, Mumbai 400053
+- Phone / WhatsApp: +91 94246 66660
+- Business details used across the site live in one place: [`lib/site.ts`](lib/site.ts)
 
-## Re-run the audit
+This is a rebuild of the live site (Next.js 16, React 19, Tailwind CSS 4). The original source code could not be
+recovered, so the design and content were rebuilt from the public website on 21 Dec 2026.
+
+## Run it on your computer
+
 ```bash
-python seo/com_full_audit.py seo/com-audit-new
+npm install
+npm run dev        # open http://localhost:3000
 ```
 
-The files about 24pestcontrol.in (`PLAN.md`, `area-*.csv`, `location-*`, `title-description-fixes.csv`, `redirects.csv`) are from the earlier audit of the old .in site. They are kept for reference.
+No settings are needed to try it: without a database the site uses the built-in content in
+[`data/snapshot`](data/snapshot) (30 services, 56 locations, reviews, FAQs and client logos copied from the live site).
+
+## Settings
+
+Copy [`.env.example`](.env.example) to `.env.local` (or add the same names in Vercel → Settings → Environment Variables).
+
+| Setting | What it does |
+| --- | --- |
+| `MONGODB_URI` | Database for services, reviews, FAQs, locations, blog, enquiries and the admin panel |
+| `JWT_SECRET`, `ADMIN_SETUP_KEY` | Admin panel login at `/admin` (create the first admin at `/admin/login`) |
+| `NEXT_PUBLIC_IMAGEKIT_*`, `IMAGEKIT_PRIVATE_KEY` | Image uploads from the admin panel |
+| `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `LEAD_EMAIL_TO` | Email alerts for new enquiries |
+| `NEXT_PUBLIC_GTM_ID`, `GOOGLE_SITE_VERIFICATION` | Google Tag Manager and Search Console |
+
+To fill a **new, empty** database with the built-in content: `MONGODB_URI="..." npm run seed`
+(collections that already have data are skipped).
+
+## Admin account
+
+`JWT_SECRET` and `ADMIN_SETUP_KEY` must each be a random secret of at least 32 characters:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Open `/admin/login` and create the first admin with the setup key. Registration closes once the account exists.
+Admin sessions expire after 12 hours and failed logins are rate-limited.
+
+## Deploy
+
+Import this repository in Vercel (framework: Next.js). Add the settings above, then deploy.
+After a deploy, `npm run indexnow` tells Bing/Yandex about changed pages.
+
+## SEO notes
+
+The [`seo/`](seo) folder holds the SEO audit, the plan to separate 24 Pest Control from Eco-Friendly Pests,
+and the business details checklist.
+
+Still to do before the site can rank well:
+
+- Rewrite service and area text in 24 Pest Control's own words (much of it is shared with another website).
+- Confirm opening hours (set in `lib/site.ts`, currently 9 am – 9 pm).
+- Move images to 24 Pest Control's own ImageKit account.

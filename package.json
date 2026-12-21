@@ -1,0 +1,38 @@
+{
+  "name": "24pestcontrol",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "indexnow": "node scripts/indexnow.mjs",
+    "seed": "node scripts/seed-from-snapshot.mjs"
+  },
+  "dependencies": {
+    "@next/third-parties": "^16.4.6",
+    "bcryptjs": "^3.0.3",
+    "imagekit": "^6.0.0",
+    "jose": "^6.2.17",
+    "lucide-react": "^1.72.0",
+    "mongoose": "^9.12.1",
+    "next": "16.4.6",
+    "nodemailer": "^7.0.13",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-icons": "^5.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

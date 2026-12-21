@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Kavita Iyer",
+    "designation": "Resident, Navi Mumbai",
+    "service": "Anti-Termite Treatment",
+    "rating": 5.0,
+    "text": "Got pre-renovation anti-termite treatment done for our 3 BHK flat. They shared a written estimate upfront, explained the warranty terms clearly, and finished the entire job in under two hours.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Farhan Shaikh",
+    "designation": "Operations Lead, Goregaon East",
+    "service": "General Pest Control",
+    "rating": 4.0,
+    "text": "Booked same-day general pest control for our newly renovated office space. The crew arrived slightly ahead of schedule, covered all workstations and washrooms carefully, and gave clear re-entry instructions.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Sandeep Malhotra",
+    "designation": "Homeowner, Dadar East",
+    "service": "Wood Borer Treatment",
+    "rating": 5.0,
+    "text": "We saw fine wood powder falling from our teakwood dining table and cabinets. Their wood-injection treatment stopped the infestation without damaging the polish. Transparent pricing and polite staff.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Anjali Patwardhan",
+    "designation": "Society Secretary, Thane West",
+    "service": "Mosquito Control",
+    "rating": 5.0,
+    "text": "Our housing society booked thermal fogging and larvicide treatment across the garden and basement parking during monsoon. The mosquito count dropped noticeably from the very first evening.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Vikramjit Singh",
+    "designation": "Restaurant Owner, Malad West",
+    "service": "Cockroach Control",
+    "rating": 5.0,
+    "text": "For a commercial kitchen, pest control has to be both effective and food-safe. 24 Pest Control uses govt.-approved odourless gel and scheduled monthly checks that keep our kitchen spotless.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Meera Shah",
+    "designation": "Resident, Borivali West",
+    "service": "Rodent Control",
+    "rating": 5.0,
+    "text": "Rats were entering our ground-floor utility area every night. Their technician placed tamper-proof bait stations and also pointed out the exact pipe gaps we needed to seal. Very professional guidance.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Amitabh Joshi",
+    "designation": "Facility Manager, Lower Parel",
+    "service": "Commercial Pest Control",
+    "rating": 5.0,
+    "text": "We have an annual maintenance contract with 24 Pest Control for our corporate office and pantry. Their team arrives on time for after-hours visits and provides proper service reports for our hygiene audits.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Sneha Nair",
+    "designation": "Resident, Bandra West",
+    "service": "Bed Bugs Control",
+    "rating": 5.0,
+    "text": "After trying two local sprays that failed, we booked 24 Pest Control for bed bug eradication. Their thorough mattress and frame treatment plus the scheduled follow-up visit finally gave us peaceful sleep.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Rajesh Kulkarni",
+    "designation": "Homeowner, Powai",
+    "service": "Anti-Termite Treatment",
+    "rating": 5.0,
+    "text": "We noticed termite mud tubes behind our bedroom wardrobe. Their technician inspected the entire flat, explained the drill-fill-seal process clearly, and completed the job neatly with zero mess.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  },
+  {
+    "name": "Priya Deshmukh",
+    "designation": "Resident, Andheri West",
+    "service": "Cockroach Control",
+    "rating": 5.0,
+    "text": "24 Pest Control did an odourless gel treatment in our modular kitchen without asking us to empty the cabinets. Within a week, the cockroach problem was completely gone and it was totally safe for our toddler.",
+    "createdAt": "2026-12-07T09:44:42.204Z"
+  }
+]
