@@ -1,0 +1,66 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://24pestcontrol.com/#organization",
+      "name": "24 Pest Control",
+      "url": "https://24pestcontrol.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://24pestcontrol.com/logo-24pestcontrol.png",
+        "width": 640,
+        "height": 180
+      },
+      "email": "jitendra.gupta700@gmail.com",
+      "telephone": "+91-94246-66660",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-94246-66660",
+        "contactType": "customer service",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi", "Marathi"]
+      }
+    },
+    {
+      "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+      "@id": "https://24pestcontrol.com/#localbusiness",
+      "name": "24 Pest Control",
+      "url": "https://24pestcontrol.com/",
+      "image": "https://24pestcontrol.com/og/24pestcontrol.png",
+      "logo": "https://24pestcontrol.com/logo-24pestcontrol.png",
+      "telephone": "+91-94246-66660",
+      "email": "jitendra.gupta700@gmail.com",
+      "priceRange": "₹₹",
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "Cash, UPI, Bank transfer",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "301, Regency Tower, Linking Road, Andheri West",
+        "addressLocality": "Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400053",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 19.1363,
+        "longitude": 72.8277
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "07:00",
+          "closes": "19:00"
+        }
+      ],
+      "areaServed": [
+        { "@type": "City", "name": "Mumbai" },
+        { "@type": "City", "name": "Thane" },
+        { "@type": "City", "name": "Navi Mumbai" }
+      ],
+      "parentOrganization": { "@id": "https://24pestcontrol.com/#organization" }
+    }
+  ]
+}

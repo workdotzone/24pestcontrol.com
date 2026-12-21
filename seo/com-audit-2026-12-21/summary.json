@@ -1,0 +1,409 @@
+{
+ "sitemaps": [
+  [
+   "https://24pestcontrol.com/sitemaps/pages.xml",
+   200,
+   23
+  ],
+  [
+   "https://24pestcontrol.com/sitemaps/services.xml",
+   200,
+   49
+  ],
+  [
+   "https://24pestcontrol.com/sitemaps/areas.xml",
+   200,
+   76
+  ]
+ ],
+ "sitemap_urls": 148,
+ "sitemap_dupes": 0,
+ "sitemap_lastmod_values": [
+  [
+   "",
+   118
+  ],
+  [
+   "2026-12-07T09:48:48.450Z",
+   4
+  ],
+  [
+   "2026-12-08T08:33:00.495Z",
+   1
+  ],
+  [
+   "2026-12-08T08:34:27.171Z",
+   1
+  ],
+  [
+   "2026-12-08T08:35:50.888Z",
+   1
+  ]
+ ],
+ "crawled_html_pages": 200,
+ "status_counts": {
+  "200": 200
+ },
+ "sitemap_urls_not_200": [],
+ "found_by_crawl_not_in_sitemap": [
+  "https://24pestcontrol.com/blog",
+  "https://24pestcontrol.com/book-now?service=Ant%20Control",
+  "https://24pestcontrol.com/book-now?service=Ant%20Control%20Service",
+  "https://24pestcontrol.com/book-now?service=Anti-Termite%20Treatment",
+  "https://24pestcontrol.com/book-now?service=Bed%20Bug%20Treatment",
+  "https://24pestcontrol.com/book-now?service=Bed%20Bugs%20Control",
+  "https://24pestcontrol.com/book-now?service=Beehive%20%26%20Wasp%20Removal",
+  "https://24pestcontrol.com/book-now?service=Bird%20Proofing%20and%20Pigeon%20Netting",
+  "https://24pestcontrol.com/book-now?service=Cockroach%20Control",
+  "https://24pestcontrol.com/book-now?service=Commercial%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Dog%20Tick%20Control",
+  "https://24pestcontrol.com/book-now?service=Drain%20%26%20Fruit%20Fly%20Control",
+  "https://24pestcontrol.com/book-now?service=Flea%20Control%20for%20Homes",
+  "https://24pestcontrol.com/book-now?service=Flies%20%26%20Housefly%20Control",
+  "https://24pestcontrol.com/book-now?service=Fly%20Control",
+  "https://24pestcontrol.com/book-now?service=General%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Herbal%20%26%20Organic%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Herbal%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Home%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Honey%20Bee%20Hive%20Assessment",
+  "https://24pestcontrol.com/book-now?service=Honey%20Bee%20Removal",
+  "https://24pestcontrol.com/book-now?service=Hospital%20%26%20Clinic%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Hotel%20%26%20Hospitality%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Housing%20Society%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Lizard%20Control",
+  "https://24pestcontrol.com/book-now?service=Lizard%20Control%20Service",
+  "https://24pestcontrol.com/book-now?service=Lizard%20Prevention%20and%20Control",
+  "https://24pestcontrol.com/book-now?service=Mosquito%20Control",
+  "https://24pestcontrol.com/book-now?service=Mosquito%20Control%20%26%20Fogging",
+  "https://24pestcontrol.com/book-now?service=Office%20%26%20Corporate%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Pantry%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Pest%20Control%20AMC%20(Annual%20Contract)",
+  "https://24pestcontrol.com/book-now?service=Pigeon%20%26%20Bird%20Netting",
+  "https://24pestcontrol.com/book-now?service=Post-Construction%20Anti-Termite",
+  "https://24pestcontrol.com/book-now?service=Pre-Construction%20Anti-Termite",
+  "https://24pestcontrol.com/book-now?service=Rat%20%26%20Rodent%20Control",
+  "https://24pestcontrol.com/book-now?service=Residential%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Restaurant%20%26%20Kitchen%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Rodent%20%26%20Rat%20Control",
+  "https://24pestcontrol.com/book-now?service=School%20%26%20College%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Silverfish%20Control",
+  "https://24pestcontrol.com/book-now?service=Sofa%20%26%20Mattress%20Pest%20Treatment",
+  "https://24pestcontrol.com/book-now?service=Spider%20Control",
+  "https://24pestcontrol.com/book-now?service=Spider%20Control%20Service",
+  "https://24pestcontrol.com/book-now?service=Stored%20Product%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Termite%20Control",
+  "https://24pestcontrol.com/book-now?service=Tick%20%26%20Flea%20Control",
+  "https://24pestcontrol.com/book-now?service=Tick%20Control%20for%20Homes%20with%20Pets",
+  "https://24pestcontrol.com/book-now?service=Warehouse%20%26%20Godown%20Pest%20Control",
+  "https://24pestcontrol.com/book-now?service=Wildlife%20Entry%20Assessment",
+  "https://24pestcontrol.com/book-now?service=Wood%20Borer%20Treatment"
+ ],
+ "redirects": {},
+ "broken_internal_links": 0,
+ "kinds": {
+  "home": 1,
+  "page": 71,
+  "guide": 11,
+  "service": 41,
+  "area": 76
+ },
+ "issue_counts": [
+  [
+   "unique text N",
+   171
+  ],
+  [
+   "N images without alt",
+   142
+  ],
+  [
+   "duplicate title",
+   56
+  ],
+  [
+   "duplicate description",
+   52
+  ],
+  [
+   "not in sitemap",
+   52
+  ],
+  [
+   "canonical",
+   51
+  ],
+  [
+   "no internal links point here",
+   16
+  ],
+  [
+   "slow HTML response Ns",
+   13
+  ],
+  [
+   "no visible/structured update date",
+   11
+  ],
+  [
+   "no author",
+   11
+  ],
+  [
+   "title cut off with …",
+   11
+  ],
+  [
+   "title length N",
+   1
+  ],
+  [
+   "noindex",
+   1
+  ],
+  [
+   "thin (N words)",
+   1
+  ]
+ ],
+ "phones_on_pages": [
+  [
+   "9453394533",
+   200
+  ]
+ ],
+ "phones_in_schema": [
+  [
+   "9453394533",
+   200
+  ]
+ ],
+ "addresses_in_schema": [
+  [
+   "D.N. Dube Road, Ratan Nagar, Dahisar (East)",
+   200
+  ]
+ ],
+ "image_hosts": [
+  [
+   "ik.imagekit.io",
+   144
+  ]
+ ],
+ "image_folders": [
+  [
+   "/gyez3mvtd/eco_friendly_pests/blogs",
+   1897
+  ],
+  [
+   "/_next",
+   508
+  ],
+  [
+   "/services",
+   11
+  ]
+ ],
+ "external_link_hosts": [
+  [
+   "wa.me",
+   392
+  ]
+ ],
+ "schema_types": [
+  [
+   "Answer",
+   200
+  ],
+  [
+   "City",
+   200
+  ],
+  [
+   "ContactPoint",
+   200
+  ],
+  [
+   "FAQPage",
+   200
+  ],
+  [
+   "GeoCoordinates",
+   200
+  ],
+  [
+   "HomeAndConstructionBusiness",
+   200
+  ],
+  [
+   "ImageObject",
+   200
+  ],
+  [
+   "LocalBusiness",
+   200
+  ],
+  [
+   "OpeningHoursSpecification",
+   200
+  ],
+  [
+   "Organization",
+   200
+  ],
+  [
+   "PostalAddress",
+   200
+  ],
+  [
+   "Question",
+   200
+  ],
+  [
+   "WebSite",
+   200
+  ],
+  [
+   "ListItem",
+   143
+  ],
+  [
+   "BreadcrumbList",
+   141
+  ],
+  [
+   "WebPage",
+   137
+  ],
+  [
+   "Service",
+   127
+  ],
+  [
+   "Place",
+   76
+  ],
+  [
+   "State",
+   76
+  ],
+  [
+   "Audience",
+   41
+  ],
+  [
+   "Article",
+   10
+  ],
+  [
+   "CollectionPage",
+   4
+  ],
+  [
+   "ItemList",
+   3
+  ],
+  [
+   "AboutPage",
+   1
+  ],
+  [
+   "Blog",
+   1
+  ]
+ ],
+ "words_by_kind": {
+  "page": [
+   271,
+   568,
+   568,
+   568,
+   568,
+   568,
+   1867
+  ],
+  "area": [
+   1781,
+   1808,
+   1823,
+   1830,
+   1838,
+   1862,
+   1883
+  ],
+  "guide": [
+   1529,
+   1614,
+   1674,
+   1694,
+   1879,
+   1905,
+   1919,
+   2045,
+   2071,
+   2237,
+   2726
+  ],
+  "home": [
+   2731
+  ],
+  "service": [
+   1448,
+   1487,
+   1507,
+   1531,
+   1545,
+   1563,
+   1939
+  ]
+ },
+ "unique_by_kind": {
+  "page": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.15,
+   0.92
+  ],
+  "area": [
+   0.02,
+   0.03,
+   0.04,
+   0.05,
+   0.05,
+   0.06,
+   0.09
+  ],
+  "guide": [
+   0.15,
+   0.18,
+   0.2,
+   0.21,
+   0.24,
+   0.28,
+   0.28,
+   0.28,
+   0.31,
+   0.33,
+   0.62
+  ],
+  "home": [
+   0.42
+  ],
+  "service": [
+   0.09,
+   0.15,
+   0.24,
+   0.25,
+   0.28,
+   0.29,
+   0.3
+  ]
+ },
+ "response_seconds_p50_p90": [
+  0.74,
+  1.3
+ ]
+}
