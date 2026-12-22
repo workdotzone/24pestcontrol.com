@@ -15,8 +15,8 @@ import { BUSINESS_ID, ORG_ID, SITE, SITE_URL, WEBSITE_ID, absoluteUrl } from "@/
  */
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID && process.env.NEXT_PUBLIC_GTM_ID !== "off" ? process.env.NEXT_PUBLIC_GTM_ID : "";
 
-/** Google Search Console HTML-tag verification for 24pestcontrol.com (optional). */
-const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || "";
+/** Google Search Console verification for 24pestcontrol.com. Public by design; removing it ends the verification. */
+const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || "Unfx9yeToBcxdGx_YQij4ctLjuc_wtCHATEAb60D8qI";
 
 /** Applies the saved "white" theme before first paint (no flash). Key must match ThemeToggle. */
 const themeInitScript = `
