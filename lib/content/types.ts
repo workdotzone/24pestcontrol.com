@@ -28,6 +28,10 @@ export type ServiceContent = {
   pest: string;
   facts: ServiceFact[];
   signs: string[];
+  /** Optional headings for pages where the standard wording does not fit (a workplace has no "home", an AMC no "signs"). */
+  signsHeading?: string;
+  processHeading?: string;
+  preventionHeading?: string;
   sections: ServiceSection[];
   process: ServiceStep[];
   preparation: string[];

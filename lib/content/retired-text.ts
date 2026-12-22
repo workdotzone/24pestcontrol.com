@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import retired from "./retired-text.json";
 
 /**
- * The six main service pages were rewritten on 22 Dec 2026 because their old text was shared with another website.
+ * All 30 service pages were rewritten on 22 Dec 2026: the six main ones because their old text was shared with
+ * another website, the other 24 because they repeated one template.
  * That old text is still stored in the database, and database text normally wins over lib/content/services.ts.
  *
  * retired-text.json holds fingerprints of the old text only. A field that still contains exactly the old text is

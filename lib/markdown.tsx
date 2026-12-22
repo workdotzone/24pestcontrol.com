@@ -71,7 +71,8 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
 
 type Block =
   | { type: "h2" | "h3" | "p"; text: string }
-  | { type: "ul" | "ol"; items: string[] };
+  | { type: "ul" | "ol"; items: string[] }
+  | { type: "table"; rows: string[][] };
 
 export function parseBlocks(source: string): Block[] {
   const lines = (source || "").replace(/\r\n?/g, "\n").split("\n");
@@ -93,6 +94,17 @@ export function parseBlocks(source: string): Block[] {
     if (!line) {
       flushParagraph();
       flushList();
+      continue;
+    }
+    // "| a | b |" rows; the first row is the header and the "| --- |" line is skipped.
+    if (/^\|.+\|$/.test(line)) {
+      flushParagraph();
+      flushList();
+      if (/^[|\s:-]+$/.test(line)) continue;
+      const cells = line.slice(1, -1).split("|").map((cell) => cell.trim());
+      const last = blocks[blocks.length - 1];
+      if (last?.type === "table") last.rows.push(cells);
+      else blocks.push({ type: "table", rows: [cells] });
       continue;
     }
     const heading = line.match(/^(#{2,4})\s+(.+)$/);
@@ -144,6 +156,21 @@ export function Markdown({ source, className = "" }: { source: string; className
               <ol key={key} className="list-decimal space-y-2 pl-5 marker:font-semibold marker:text-green-700">
                 {block.items.map((item, i) => <li key={`${key}-${i}`}>{inline(item, `${key}-${i}`)}</li>)}
               </ol>
+            );
+          case "table":
+            return (
+              <div key={key} className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                <table className="w-full text-left text-[15px]">
+                  <thead className="bg-green-50 text-gray-900">
+                    <tr>{block.rows[0].map((cell, i) => <th key={`${key}-h${i}`} scope="col" className="px-4 py-3 font-bold">{inline(cell, `${key}-h${i}`)}</th>)}</tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {block.rows.slice(1).map((row, r) => (
+                      <tr key={`${key}-${r}`}>{row.map((cell, i) => <td key={`${key}-${r}-${i}`} className="px-4 py-3 align-top">{inline(cell, `${key}-${r}-${i}`)}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             );
           default:
             return <p key={key}>{inline(block.text, key)}</p>;

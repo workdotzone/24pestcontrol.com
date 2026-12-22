@@ -1,4 +1,6 @@
 import type { ServiceContent } from "./types";
+import { PEST_SERVICES } from "./services-pests";
+import { PLACE_SERVICES } from "./services-places";
 
 /**
  * Curated, long-form default content for the core services.
@@ -601,7 +603,8 @@ export const SERVICE_CONTENT: ServiceContent[] = [
 ];
 
 const bySlug = new Map<string, ServiceContent>();
-for (const content of SERVICE_CONTENT) {
+// SERVICE_CONTENT stays limited to the six core pests, because the area and guide pages build on that list.
+for (const content of [...SERVICE_CONTENT, ...PEST_SERVICES, ...PLACE_SERVICES]) {
   bySlug.set(content.slug, content);
   for (const alias of content.aliases ?? []) bySlug.set(alias, content);
 }

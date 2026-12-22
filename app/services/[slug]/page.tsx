@@ -274,7 +274,7 @@ export default async function ServicePage({ params }: Props) {
           {content.signs.length > 0 && (
             <section id="signs" aria-labelledby="signs-heading" className="scroll-mt-32">
               <h2 id="signs-heading" className="text-2xl font-bold text-gray-900 sm:text-3xl">
-                What are the signs of {content.pest.toLowerCase()} in your home?
+                {content.signsHeading ?? `What are the signs of ${content.pest.toLowerCase()} in your home?`}
               </h2>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {content.signs.map((sign) => (
@@ -303,7 +303,7 @@ export default async function ServicePage({ params }: Props) {
 
           <section id="process" aria-labelledby="process-heading" className="scroll-mt-32">
             <h2 id="process-heading" className="text-2xl font-bold text-gray-900 sm:text-3xl">
-              How is {service.title.toLowerCase()} done? Our step-by-step process
+              {content.processHeading ?? `How is ${service.title.toLowerCase()} done? Our step-by-step process`}
             </h2>
             <ol className="mt-6 space-y-4">
               {content.process.map((step, i) => (
@@ -352,7 +352,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
             <div className="mt-5 rounded-2xl border border-green-100 bg-green-50 p-6">
               <h3 className="flex items-center gap-2 text-lg font-bold text-gray-900">
-                <Leaf size={20} className="text-green-700" aria-hidden="true" /> How to prevent {content.pest.toLowerCase()} from coming back
+                <Leaf size={20} className="text-green-700" aria-hidden="true" /> {content.preventionHeading ?? `How to prevent ${content.pest.toLowerCase()} from coming back`}
               </h3>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {content.prevention.map((item) => (
@@ -380,7 +380,7 @@ export default async function ServicePage({ params }: Props) {
         <aside className="space-y-6 lg:sticky lg:top-32 lg:self-start">
           <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-xl sm:p-7">
             <p className="text-sm font-bold uppercase tracking-wider text-green-700">Free inspection</p>
-            <h2 className="mt-1 text-xl font-bold text-gray-900">Need {service.title.toLowerCase()}?</h2>
+            <h2 className="mt-1 text-xl font-bold text-gray-900">Need {service.title}?</h2>
             <p className="mt-2 text-sm text-gray-600">Talk to a technician today. Fixed written quote before any work starts.</p>
             <div className="mt-5 space-y-3">
               <a href={SITE.phoneHref} className="flex w-full items-center justify-center gap-2 rounded-xl border border-green-200 bg-green-50 py-3.5 font-bold text-green-800 transition hover:bg-green-100">
@@ -436,7 +436,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <p className="mb-2 text-sm font-bold uppercase tracking-wider text-green-700">{service.title}</p>
             <h2 id="faq-heading" className="text-3xl font-extrabold text-gray-900 md:text-4xl">Frequently asked questions</h2>
-            <p className="mt-3 text-gray-600">Straight answers to the {service.faqs.length} questions customers ask us most.</p>
+            <p className="mt-3 text-gray-600">Short, direct answers about {service.title}.</p>
           </div>
           <FaqAccordion faqs={service.faqs} group={`faq-${service.slug}`} />
         </div>
