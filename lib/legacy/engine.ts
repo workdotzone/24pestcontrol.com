@@ -840,13 +840,20 @@ function buildLocal(c: Classified): LegacyModel {
   const custom = c.family === "pest-control" ? AREA_CONTENT[cleanSlug(locSlug)] : undefined;
   if (!custom) return model;
   const { faqs: areaFaqs, updated, ...text } = custom;
-  const asked = new Set(areaFaqs.map((f) => faqTopic(f.question)).filter(Boolean));
   return {
     ...model,
     ...text,
     localParagraphs: [...text.localParagraphs, ...coverageText(locSlug, loc)],
     dateModified: updated ?? AREA_CONTENT_UPDATED,
-    faqs: dedupe([...areaFaqs, ...faqs.filter((f) => !asked.has(faqTopic(f.question)))]).slice(0, 12),
+    // Only this area's own questions, and none of the blocks that would read the same on every area page.
+    // Treatment steps, preparation and aftercare live on the service pages linked from here.
+    faqs: areaFaqs,
+    process: [],
+    preparation: [],
+    aftercare: [],
+    why: [],
+    facts: [],
+    closing: `Seen something in your ${loc} home or shop? Send a photo on WhatsApp to ${PHONE} and tell us your building and floor.`,
   };
 }
 
@@ -1139,7 +1146,8 @@ export function buildLegacyModel(slug: string): LegacyModel | null {
     case "hub-guides": case "hub-faq": case "hub-areas": case "hub-checklist": model = buildHub(c); break;
     default: model = buildServiceOrKeyword(c);
   }
-  // Every page carries exactly 12 FAQs (padded with general FAQs if a source list was short).
+  // Hand-written area pages keep only their own FAQs; other pages are padded to 12 with general ones.
+  if (model.kind === "local" && model.dateModified) return model;
   model.faqs = dedupe([...model.faqs, ...GENERAL_FAQS]).slice(0, 12);
   return model;
 }

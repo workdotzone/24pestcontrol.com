@@ -10,7 +10,7 @@ import FaqAccordion, { JsonLd, faqPageSchema } from "@/components/faq/FaqAccordi
 import ReviewsSection, { Stars } from "@/components/reviews/ReviewsSection";
 import Clients from "@/components/home/Clients";
 import Services from "@/components/home/Services";
-import { getClients, getReviews, getServices } from "@/lib/data";
+import { getClients, getReviews, getServices, getHomeFaqs } from "@/lib/data";
 import { getFaqsForLocation } from "@/lib/faqs";
 import { buildFaqList } from "@/lib/content/generic";
 import { Markdown } from "@/lib/markdown";
@@ -78,14 +78,21 @@ export default async function LegacyPage({ params }: Props) {
   if (!model) notFound();
 
   const url = pageUrl(model.sourcePath);
-  const [reviewData, clients, services, dbFaqs] = await Promise.all([
+  const [reviewData, clients, services, dbFaqs, homeFaqs] = await Promise.all([
     getReviews({ limit: 6, service: model.reviewService }),
     getClients(),
     getServices(),
     model.locality ? getFaqsForLocation(model.locality.slug.replace(/\s+/g, "-")) : Promise.resolve([]),
+    getHomeFaqs(),
   ]);
-  // Location FAQs written in the admin come first; the page always shows exactly 12.
-  const faqs = buildFaqList([model.locality ? dbFaqs.filter((f) => /\S/.test(f.question)).slice(0, 4) : [], model.faqs], 12);
+  // Area pages with hand-written text stay short and local: no general FAQs, service cards, reviews or logos,
+  // because those blocks are identical on every page. They link to the pages that hold them instead.
+  const ownText = model.kind === "local" && Boolean(model.dateModified);
+  // Location FAQs written in the admin come first; template pages always show exactly 12.
+  // Areas without their own admin FAQs get the general homepage ones back, which hand-written pages leave out.
+  const general = new Set(homeFaqs.map((f) => f.question));
+  const adminFaqs = model.locality ? dbFaqs.filter((f) => /\S/.test(f.question) && !(ownText && general.has(f.question))).slice(0, 4) : [];
+  const faqs = buildFaqList([adminFaqs, model.faqs], ownText ? adminFaqs.length + model.faqs.length : 12);
   const loc = model.locality;
 
   const area = loc
@@ -126,7 +133,7 @@ export default async function LegacyPage({ params }: Props) {
       areaServed: area,
       offers: { "@type": "Offer", priceCurrency: "INR", availability: "https://schema.org/InStock", description: "Free inspection with a fixed written quote before treatment.", url },
     });
-    graph.push({
+    if (model.process.length > 0) graph.push({
       "@type": "HowTo",
       "@id": `${url}#howto`,
       name: model.processHeading,
@@ -151,6 +158,15 @@ export default async function LegacyPage({ params }: Props) {
 
   const bookHref = `/book-now?service=${encodeURIComponent(model.family?.label ?? "Pest Control")}`;
   const whatsapp = `${SITE.whatsappHref}?text=${encodeURIComponent(`Hi, I need ${model.family?.label.toLowerCase() ?? "pest control"}${loc ? ` in ${loc.name}` : ""}.`)}`;
+
+  const prevention = model.prevention.length > 0 && (
+                <div className="mt-5 rounded-2xl border border-green-100 bg-green-50 p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-bold text-gray-900"><Leaf size={20} className="text-green-700" aria-hidden="true" /> {model.preventionHeading}</h3>
+                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {model.prevention.map((item) => <li key={item} className="flex gap-2.5 text-[15px] text-gray-800"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-green-700" aria-hidden="true" /> {item}</li>)}
+                  </ul>
+                </div>
+  );
 
   return (
     <div className="bg-gray-50">
@@ -184,7 +200,7 @@ export default async function LegacyPage({ params }: Props) {
               </p>
             )}
             {reviewData.stats.count > 0 && (
-              <a href="#reviews" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm ring-1 ring-white/20 hover:bg-white/15">
+              <a href={ownText ? "/testimonials" : "#reviews"} className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm ring-1 ring-white/20 hover:bg-white/15">
                 <Stars rating={reviewData.stats.average} size={15} />
                 <span className="font-semibold">{reviewData.stats.average.toFixed(1)}/5</span>
                 <span className="text-green-100">from {reviewData.stats.count} reviews</span>
@@ -270,6 +286,7 @@ export default async function LegacyPage({ params }: Props) {
             </section>
           ))}
 
+          {model.process.length > 0 && (
           <section id="process" aria-labelledby="process-h" className="scroll-mt-32">
             <h2 id="process-h" className="text-2xl font-bold text-gray-900 sm:text-3xl">{model.processHeading}</h2>
             <ol className="mt-6 space-y-4">
@@ -284,6 +301,9 @@ export default async function LegacyPage({ params }: Props) {
               ))}
             </ol>
           </section>
+          )}
+
+          {model.preparation.length === 0 && prevention}
 
           {model.preparation.length > 0 && (
             <section id="prepare" aria-labelledby="prepare-h" className="scroll-mt-32">
@@ -301,17 +321,11 @@ export default async function LegacyPage({ params }: Props) {
                   </div>
                 ))}
               </div>
-              {model.prevention.length > 0 && (
-                <div className="mt-5 rounded-2xl border border-green-100 bg-green-50 p-6">
-                  <h3 className="flex items-center gap-2 text-lg font-bold text-gray-900"><Leaf size={20} className="text-green-700" aria-hidden="true" /> {model.preventionHeading}</h3>
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {model.prevention.map((item) => <li key={item} className="flex gap-2.5 text-[15px] text-gray-800"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-green-700" aria-hidden="true" /> {item}</li>)}
-                  </ul>
-                </div>
-              )}
+              {prevention}
             </section>
           )}
 
+          {model.why.length > 0 && (
           <section aria-labelledby="why-h">
             <h2 id="why-h" className="text-2xl font-bold text-gray-900 sm:text-3xl">{model.whyHeading}</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -323,6 +337,7 @@ export default async function LegacyPage({ params }: Props) {
               ))}
             </ul>
           </section>
+          )}
 
           {model.cost && (
             <section id="cost" aria-labelledby="cost-h" className="scroll-mt-32">
@@ -341,7 +356,7 @@ export default async function LegacyPage({ params }: Props) {
           <aside className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 text-sm text-gray-600 sm:flex-row sm:items-center">
             <UserCheck size={28} className="shrink-0 text-green-700" aria-hidden="true" />
             <p>
-              Written and reviewed by the <strong className="text-gray-900">{SITE.name} technical team</strong>, based on treatments we carry out across Mumbai, Thane, Navi Mumbai and Pune. Products are used as per their registered label directions.
+              Published by <strong className="text-gray-900">{SITE.name}</strong>, Andheri West. Something here not right for your building? Call {SITE.phoneDisplay} and tell us, and we will correct it.
             </p>
           </aside>
         </article>
@@ -376,7 +391,21 @@ export default async function LegacyPage({ params }: Props) {
         </aside>
       </div>
 
-      {model.kind !== "html-sitemap" && (
+      {ownText && (
+        <section aria-labelledby="services-heading" className="bg-white py-14">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 id="services-heading" className="text-2xl font-bold text-gray-900 sm:text-3xl">Which pest is it?</h2>
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {services.slice(0, 6).map((s) => (
+                <li key={s.id}><Link href={`/services/${s.slug}`} className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2.5 text-[15px] font-semibold text-gray-800 hover:border-green-400 hover:text-green-700">{s.title} <ChevronRight size={16} aria-hidden="true" /></Link></li>
+              ))}
+              <li><Link href="/services" className="inline-flex items-center gap-2 rounded-full bg-green-700 px-4 py-2.5 text-[15px] font-semibold text-white hover:bg-green-800">All services <ArrowRight size={16} aria-hidden="true" /></Link></li>
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {!ownText && model.kind !== "html-sitemap" && (
         <Services
           services={services}
           heading={<>Our <span className="text-green-600">Pest Control Services</span> in {loc?.name ?? "Mumbai"}</>}
@@ -403,6 +432,8 @@ export default async function LegacyPage({ params }: Props) {
         </section>
       )}
 
+      {!ownText && (
+        <>
       <ReviewsSection
         id="reviews"
         heading={loc ? `What customers say about ${model.family?.label.toLowerCase() ?? "our service"}` : "What our customers say"}
@@ -413,6 +444,8 @@ export default async function LegacyPage({ params }: Props) {
       />
 
       <Clients clients={clients} heading="Trusted by businesses and housing societies" />
+        </>
+      )}
 
       <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-32 bg-gray-50 py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
