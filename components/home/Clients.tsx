@@ -12,7 +12,7 @@ const segments = ["Housing Societies", "Corporate Offices", "Hotels & Restaurant
  */
 export default function Clients({
   clients,
-  heading = "Trusted by Businesses & Societies Across Mumbai",
+  heading = "Organisations we have worked with",
 }: {
   clients: ClientLogo[];
   heading?: string;

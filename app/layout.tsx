@@ -6,7 +6,7 @@ import Navbar, { type NavLink } from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingCTA from "@/components/layout/FloatingCTA";
 import { JsonLd } from "@/components/faq/FaqAccordion";
-import { getLocations, getMenu, getReviews, getServices } from "@/lib/data";
+import { getLocations, getMenu, getServices } from "@/lib/data";
 import { BUSINESS_ID, ORG_ID, SITE, SITE_URL, WEBSITE_ID, absoluteUrl } from "@/lib/site";
 
 /**
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [services, menu, locations, reviewData] = await Promise.all([getServices(), getMenu(), getLocations(), getReviews({ limit: 0 })]);
+  const [services, menu, locations] = await Promise.all([getServices(), getMenu(), getLocations()]);
 
   // Header/footer service links come from the Services collection (always correct URLs);
   // admin "Page" menu items are added as top-level links.
@@ -102,7 +102,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   ].filter((l) => !extraServiceLinks.some((s) => s.href === l.href));
   const allServiceLinks = [...serviceLinks, ...extraServiceLinks, ...legacyServiceLinks];
 
-  const { stats } = reviewData;
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -152,9 +151,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             itemOffered: { "@type": "Service", name: s.title, url: absoluteUrl(`/services/${s.slug}`) },
           })),
         },
-        ...(stats.count > 0
-          ? { aggregateRating: { "@type": "AggregateRating", ratingValue: stats.average, reviewCount: stats.count, bestRating: 5, worstRating: 1 } }
-          : {}),
       },
       {
         "@type": "WebSite",

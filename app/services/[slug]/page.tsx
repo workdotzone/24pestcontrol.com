@@ -126,8 +126,6 @@ export default async function ServicePage({ params }: Props) {
     ...otherServices,
   ].filter((s, i, arr) => s && arr.findIndex((x) => x!.slug === s.slug) === i).slice(0, 3) as typeof otherServices;
 
-  const serviceRating = reviewData.serviceStats && reviewData.serviceStats.count > 0 ? reviewData.serviceStats : null;
-  const matchedReviews = reviewData.reviews.slice(0, reviewData.matchedCount);
   const lastUpdated = service.updatedAt ? new Date(service.updatedAt) : null;
 
   const schema = {
@@ -168,24 +166,6 @@ export default async function ServicePage({ params }: Props) {
           description: "Free inspection with a fixed written quote before treatment.",
           areaServed: SITE.areaServed.map((name) => ({ "@type": "City", name })),
         },
-        ...(serviceRating
-          ? {
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: serviceRating.average,
-              reviewCount: serviceRating.count,
-              bestRating: 5,
-              worstRating: 1,
-            },
-            review: matchedReviews.slice(0, 5).map((review) => ({
-              "@type": "Review",
-              author: { "@type": "Person", name: review.name },
-              reviewBody: review.text,
-              ...(review.createdAt ? { datePublished: review.createdAt.slice(0, 10) } : {}),
-              reviewRating: { "@type": "Rating", ratingValue: review.rating, bestRating: 5, worstRating: 1 },
-            })),
-          }
-          : {}),
       },
       {
         "@type": "HowTo",
@@ -254,7 +234,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
 
             <ul className="mt-7 grid grid-cols-1 gap-2 text-sm text-green-50 sm:grid-cols-3">
-              {["Free inspection & fixed quote", "Registered, low-odour products", "Trained in-house technicians"].map((item) => (
+              {["Free inspection & fixed quote", "Registered, low-odour products", "Preparation and aftercare advice"].map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <CheckCircle2 size={16} className="shrink-0 text-green-300" aria-hidden="true" /> {item}
                 </li>
@@ -388,8 +368,7 @@ export default async function ServicePage({ params }: Props) {
           <aside className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 text-sm text-gray-600 sm:flex-row sm:items-center">
             <UserCheck size={28} className="shrink-0 text-green-700" aria-hidden="true" />
             <p>
-              Written and reviewed by the <strong className="text-gray-900">{SITE.name} technical team</strong>, based on treatments we carry out
-              across Mumbai, Thane and Navi Mumbai. Products are used as per their registered label directions.
+              Published by <strong className="text-gray-900">{SITE.name}</strong>, Andheri West. Something here not right? Call {SITE.phoneDisplay} and we will correct it. Products are used as per their registered label directions.
               {lastUpdated && (
                 <> Last updated <time dateTime={service.updatedAt}>{lastUpdated.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}</time>.</>
               )}
@@ -484,7 +463,7 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      <Clients clients={clients} heading="Trusted by organisations across Mumbai" />
+      <Clients clients={clients} heading="Organisations we have worked with" />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { TAGS, getBlogs, getLocations, getServiceDetail, getServiceSlugs } from "@/lib/data";
+import { TAGS, getBlogs, getLocations, getReviews, getServiceDetail, getServiceSlugs } from "@/lib/data";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { classify, legacyHref, legacyLastModified, publishedSources } from "@/lib/legacy/engine";
 
@@ -159,7 +159,12 @@ export const SITEMAP_FILES = ["pages", "services", "areas"] as const;
 export type SitemapFile = (typeof SITEMAP_FILES)[number];
 
 export async function sitemapUrls(file: SitemapFile): Promise<SitemapUrl[]> {
-  if (file === "pages") return dedupe([...STATIC_PAGES, ...legacyUrls("pages"), ...(await blogUrls())]);
+  if (file === "pages") {
+    // The reviews page is noindex while it has no reviews, so it is only listed once it does.
+    const { stats } = await getReviews({ limit: 0 });
+    const core = STATIC_PAGES.filter((page) => stats.count > 0 || page.loc !== absoluteUrl("/testimonials"));
+    return dedupe([...core, ...legacyUrls("pages"), ...(await blogUrls())]);
+  }
   if (file === "services") return dedupe([...(await servicesUrls()), ...legacyUrls("services")]);
   return dedupe([...legacyUrls("areas"), ...(await locationUrls())]);
 }
@@ -171,6 +176,6 @@ export async function sitemapUrls(file: SitemapFile): Promise<SitemapUrl[]> {
 export async function cachedSitemapXml(file: SitemapFile): Promise<string> {
   "use cache";
   cacheLife("hours");
-  cacheTag(TAGS.services, TAGS.locations, TAGS.blogs);
+  cacheTag(TAGS.services, TAGS.locations, TAGS.blogs, TAGS.testimonials);
   return renderUrlset(await sitemapUrls(file));
 }

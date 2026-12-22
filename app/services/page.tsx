@@ -155,8 +155,8 @@ export default async function ServicesPage() {
           </div>
           <div className="flex flex-col gap-2">
             <Users className="text-green-600 mb-2" size={32} />
-            <h3 className="font-bold text-gray-900 text-lg">In-House Technicians</h3>
-            <p className="text-sm text-gray-500">Highly trained, police-verified staff. Absolutely no subcontractors used.</p>
+            <h3 className="font-bold text-gray-900 text-lg">Clear instructions</h3>
+            <p className="text-sm text-gray-500">You are told how to prepare, when to return to a treated room and what to expect afterwards.</p>
           </div>
           <div className="flex flex-col gap-2">
             <Shield className="text-green-600 mb-2" size={32} />

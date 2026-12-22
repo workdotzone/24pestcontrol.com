@@ -90,7 +90,7 @@ export default async function Home() {
       <Clients clients={clients} />
       <ReviewsSection
         id="reviews"
-        heading="Trusted by Mumbai families and businesses"
+        heading="What our customers say"
         description="Recent, published reviews from residential and commercial customers across our service areas."
         reviews={reviewData.reviews}
         stats={reviewData.stats}

@@ -9,6 +9,7 @@ import Location from "@/models/Location";
 import Blog from "@/models/Blog";
 import { SERVICE_CONTENT, findServiceContent } from "@/lib/content/services";
 import { isRetiredText, withoutRetiredText } from "@/lib/content/retired-text";
+import { isUnconfirmedReview, withoutUnprovenClaims } from "@/lib/content/unconfirmed";
 import { GENERAL_FAQS, buildFaqList, buildGenericContent } from "@/lib/content/generic";
 import type { FaqItem, ServiceContent } from "@/lib/content/types";
 import { normalizeSlug } from "@/lib/site";
@@ -306,7 +307,7 @@ function fallbackServices(): PublicService[] {
 /** Database record without the old copied text on the rewritten core services (see lib/content/retired-text.ts). */
 function currentText(doc: Lean): Lean {
   const curated = findServiceContent(normalizeSlug(doc.slug));
-  return curated ? withoutRetiredText(curated.slug, doc) : doc;
+  return withoutUnprovenClaims(curated ? withoutRetiredText(curated.slug, doc) : doc);
 }
 
 function toPublicService(rawDoc: Lean, index: number): PublicService | null {
@@ -442,7 +443,7 @@ export function computeReviewStats(reviews: Review[]): ReviewStats {
 
 /** Reviews for a section. When `service` is given, matching reviews come first, then recent general ones. */
 export async function getReviews(options: { limit?: number; service?: { slug: string; title: string; pest?: string } } = {}) {
-  const all = (await readTestimonials()) ?? [];
+  const all = ((await readTestimonials()) ?? []).filter((review) => !isUnconfirmedReview(review.text));
   const stats = computeReviewStats(all);
   if (!options.service) {
     return { reviews: options.limit ? all.slice(0, options.limit) : all, stats, matchedCount: all.length };

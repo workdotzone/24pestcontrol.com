@@ -216,7 +216,7 @@ export default function AboutSection() {
                 Pest Control in Mumbai: <span className="text-[#E1E100]">Areas We Serve</span>
               </h3>
               <p className="mt-3 text-base leading-relaxed text-white/75">
-                Our local technicians cover South Mumbai, Western Suburbs, Eastern Suburbs, Thane, Navi Mumbai, Mira Road–Vasai–Virar, and Pune.
+                We visit South Mumbai, Western Suburbs, Eastern Suburbs, Thane, Navi Mumbai, Mira Road–Vasai–Virar, and Pune.
                 Select your locality below for area-specific pest control details.
               </p>
             </div>

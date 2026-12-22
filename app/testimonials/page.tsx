@@ -8,12 +8,18 @@ import { JsonLd } from "@/components/faq/FaqAccordion";
 import { getClients, getReviews } from "@/lib/data";
 import { BUSINESS_ID, SITE, absoluteUrl } from "@/lib/site";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Customer Reviews – Pest Control in Mumbai",
   description: "Read customer feedback on termite, cockroach, bed bug, rodent and mosquito services across Mumbai, Thane and Navi Mumbai.",
   alternates: { canonical: absoluteUrl("/testimonials") },
   openGraph: { url: absoluteUrl("/testimonials"), title: "Customer Reviews | 24 Pest Control", images: [{ url: SITE.defaultOgImage, width: 1200, height: 630 }] },
 };
+
+/** An empty reviews page has nothing to offer in search, so it stays out of Google until there are real reviews. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { stats } = await getReviews({ limit: 0 });
+  return stats.count > 0 ? metadata : { ...metadata, robots: { index: false, follow: true } };
+}
 
 export default async function TestimonialsPage() {
   const [{ reviews, stats }, clients] = await Promise.all([getReviews(), getClients()]);
@@ -51,7 +57,7 @@ export default async function TestimonialsPage() {
           </p>
           <h1 className="mb-5 text-4xl font-extrabold tracking-tight md:text-5xl">24 Pest Control Customer Reviews</h1>
           <p className="mx-auto max-w-3xl text-lg leading-relaxed text-green-100">
-            Feedback from homes, housing societies and businesses we have served across Mumbai, Thane and Navi Mumbai.
+            {stats.count > 0 ? "Feedback from homes, housing societies and businesses." : "We only publish feedback that we can match to a real customer. Used our service? Please tell us how it went."}
           </p>
         </div>
       </section>
@@ -59,13 +65,13 @@ export default async function TestimonialsPage() {
       <ReviewsSection
         id="all-reviews"
         eyebrow="All reviews"
-        heading="Every published review"
+        heading={stats.count > 0 ? "Every published review" : "Be the first to share your experience"}
         reviews={reviews}
         stats={stats}
         showAllLink={false}
       />
 
-      <Clients clients={clients} heading="Trusted by client organisations" />
+      <Clients clients={clients} heading="Organisations we have worked with" />
 
       <section className="border-t-4 border-green-600 bg-gray-900 py-16 md:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

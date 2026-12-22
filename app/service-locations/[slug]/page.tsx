@@ -296,7 +296,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
             {[
               ['Eco-friendly treatments', 'Odorless, targeted solutions selected with children, pets and sensitive spaces in mind.'],
               ['Property-specific inspection', 'Treatment planning based on the actual pest, entry points and conditions in your property.'],
-              ['Experienced technicians', 'Trained teams follow treatment protocols and explain preparation and aftercare clearly.'],
+              ['Clear instructions', 'Technicians follow treatment protocols and explain preparation and aftercare clearly.'],
               ['Residential and commercial care', 'Support for apartments, offices, restaurants, retail spaces and corporate properties.'],
               ['Service warranty guidance', 'Clear guidance on protection periods and follow-up support for eligible treatments.'],
               ['Flexible local scheduling', 'Inspection and service appointments arranged around your location and availability.'],
@@ -346,7 +346,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
         <section className="bg-white py-12" aria-labelledby="client-logos-heading">
           <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
             <h2 id="client-logos-heading" className="mb-8 flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-widest text-gray-500">
-              <Building2 size={18} /> Trusted by clients across Maharashtra
+              <Building2 size={18} /> Organisations we have worked with
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-6">
               {clientLogos.map((logo) => (

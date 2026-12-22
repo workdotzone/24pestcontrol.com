@@ -592,7 +592,7 @@ const INTROS = [
   "{Svc} in {loc} starts with a free inspection. We find where {pestl} are hiding, how they are getting in and what is attracting them, then treat those exact spots.",
 ];
 const INTRO_2 = [
-  "Every visit is carried out by our own trained technicians — not subcontractors — using products registered for professional use, applied according to their label directions.",
+  "We use products registered for pest control and apply them according to their label directions.",
   "You get a clear explanation of the treatment, preparation steps before the visit, aftercare instructions and a written service report with your warranty or service period.",
   "We use odourless gel and bait methods indoors wherever they work, and keep sprays limited to cracks, drains and outer areas, so most families can stay at home during treatment.",
   "There are no surprise charges on the day: the price is confirmed in writing after inspection, based on the size of your property and the level of activity.",
@@ -605,7 +605,7 @@ const QUICK_LEADS = [
 const WHY_POOL = [
   { title: "Free inspection first", text: "We find the cause before quoting, so you only pay for treatment you actually need." },
   { title: "Fixed written quote", text: "The price is confirmed in writing before work starts — no extra charges added on the day." },
-  { title: "Trained in-house technicians", text: "Our own technicians carry out every visit and follow label directions and safety procedures." },
+  { title: "Clear instructions", text: "You are told how to prepare, when to re-enter treated rooms and what to expect afterwards." },
   { title: "Low-odour methods indoors", text: "Gel baits, bait stations and targeted crack-and-crevice treatment keep odour and exposure low." },
   { title: "Written warranty", text: "Your service period is written on the report, with free re-treatment if activity returns within it." },
   { title: "Safe-use guidance", text: "You get clear instructions on preparation, re-entry times and aftercare for children and pets." },
@@ -1038,7 +1038,7 @@ function buildHub(c: Classified): LegacyModel {
   if (c.kind === "hub-guides") {
     const m = hubBase(c, "Pest Control Guides", "Pest Control Guides & How-Tos | 24 Pest Control",
       "Practical pest control guides: cockroaches, ants, flies, termites, bed bugs, mosquitoes, rodents, wood borers and bee hives — plus a preparation checklist.",
-      ["Practical, honest guides written by our technical team — what you can do yourself, what doesn’t work, and when it is worth calling a professional."]);
+      ["Practical guides — what you can do yourself, what doesn’t work, and when it is worth calling a professional."]);
     m.bigList = { heading: "All guides", groups: [{ heading: "Pest-by-pest guides", links: [...GUIDES.map((g) => ({ label: g.h1, href: legacyHref(g.slug) })), { label: "Pest Control Preparation Checklist", href: "/pest-control-preparation-checklist" }, { label: "Pest Control FAQs", href: "/pest-faq" }] }] };
     m.sections = GUIDES.map((g) => ({ heading: g.h1, body: `${g.intro[0]}\n\n[Read the ${g.h1.toLowerCase()} guide](${legacyHref(g.slug)})` }));
     m.schemaType = "CollectionPage";

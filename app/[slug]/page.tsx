@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const TRUST = [
   { icon: ShieldCheck, title: "Registered products", text: "Used strictly according to label directions." },
-  { icon: Users, title: "In-house technicians", text: "Trained staff on every visit — no subcontractors." },
+  { icon: Users, title: "Clear instructions", text: "Preparation, re-entry and aftercare explained for your home." },
   { icon: FileText, title: "Written quote & report", text: "Fixed price before work, service report after." },
   { icon: BadgeCheck, title: "Written warranty", text: "Free re-treatment within your service period." },
 ];
@@ -443,7 +443,7 @@ export default async function LegacyPage({ params }: Props) {
         tone="white"
       />
 
-      <Clients clients={clients} heading="Trusted by businesses and housing societies" />
+      <Clients clients={clients} heading="Organisations we have worked with" />
         </>
       )}
 

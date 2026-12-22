@@ -138,6 +138,8 @@ export default function ReviewsSection({
   showAllLink = true,
   tone = "gray",
 }: ReviewsSectionProps) {
+  // Only the reviews page itself explains that there are none yet; other pages leave the section out.
+  if (reviews.length === 0 && showAllLink) return null;
   const headingId = `${id}-heading`;
   return (
     <section id={id} className={`w-full py-16 md:py-24 ${tone === "gray" ? "bg-gray-50" : "bg-white"}`} aria-labelledby={headingId}>

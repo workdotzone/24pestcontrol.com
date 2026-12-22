@@ -12,11 +12,11 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Business Pest Control in Mumbai",
   alternates: { canonical: absoluteUrl("/clients") },
-  description: "Explore business pest-management information, published customer reviews and service options for workplaces and housing societies in Mumbai and nearby areas.",
-  keywords: ["Pest control clients Mumbai", "Commercial pest control portfolio", "Top pest control companies Mumbai", "Hospitality pest control", "Corporate pest management"],
+  description: "Explore business pest-management information and service options for workplaces and housing societies in Mumbai and nearby areas.",
+  keywords: ["Pest control clients Mumbai", "Commercial pest control portfolio", "Hospitality pest control", "Corporate pest management"],
   openGraph: {
     title: "Business Pest Control in Mumbai | 24 Pest Control",
-    description: "Trusted by top brands, hospitals, schools, and housing societies across Maharashtra for safe, low-odour pest control.",
+    description: "Pest control for offices, shops, restaurants and housing societies in Mumbai and nearby areas, with an inspection first and a written quote.",
     images: [{ url: "/og/default.jpg", width: 1200, height: 630, alt: "Our Clients - 24 Pest Control" }],
   }
 };
@@ -48,7 +48,7 @@ export default function ClientsPage() {
             Pest management for Mumbai businesses
           </h1>
           <p className="text-lg text-green-100 max-w-2xl mx-auto mb-6">
-            Businesses, housing societies and homes across Mumbai, Thane, Navi Mumbai and Pune trust us for hygienic, professional pest management.
+            Businesses, housing societies and homes across Mumbai, Thane, Navi Mumbai and Pune can book an inspection and a written plan for their premises.
           </p>
           <div className="flex items-center justify-center gap-2 text-green-100 font-medium">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -62,13 +62,13 @@ export default function ClientsPage() {
       <section className="py-16 bg-white border-b border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">
-            A Legacy of <span className="text-green-600">Trust and Excellence</span>
+            Pest Control for <span className="text-green-600">Businesses</span>
           </h2>
           <p className="text-lg text-gray-600 leading-relaxed mb-4">
             At <strong>24 Pest Control</strong>, we understand that commercial spaces require a zero-tolerance approach to pests. A single cockroach or rodent can severely damage a brand's reputation and lead to health compliance issues.
           </p>
           <p className="text-lg text-gray-600 leading-relaxed">
-            Over the years, we have partnered with top-tier brands, government organizations, healthcare facilities, and leading educational institutions. Our commitment to using government-approved, odorless, and highly effective chemicals has made us a regular choice for corporate pest control in Maharashtra.
+            We inspect your premises first, agree on timing that suits your staff and customers, and put the scope, visits and price in writing before any work starts.
           </p>
         </div>
       </section>
@@ -87,7 +87,7 @@ export default function ClientsPage() {
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-3">Healthcare & Hospitals</h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-4">
-              Hospitals need clean, sterile environments. We provide safe, odorless pest control targeting bed bugs, cockroaches, and rodents without disturbing patients or contaminating equipment.
+              Hospitals need clean, sterile environments. We favour traps, monitors and gel near care areas, and agree on the plan with your administrator first.
             </p>
           </div>
           
@@ -97,7 +97,7 @@ export default function ClientsPage() {
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-3">Hotels & Restaurants</h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-4">
-              Food safety is critical. Our FSSAI-compliant pest treatments ensure your commercial kitchens and dining areas remain completely free of flies, cockroaches, and rats.
+              Food safety is critical. We plan treatment around kitchen hours, keep products away from food and give you a written record of each visit for your files.
             </p>
           </div>
           
@@ -117,7 +117,7 @@ export default function ClientsPage() {
             </div>
             <h3 className="text-xl font-bold text-gray-900 mb-3">Schools & Universities</h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-4">
-              Children's safety is our priority. We use heavily tested, herbal, and child-safe chemicals to keep educational campuses free from dengue-causing mosquitoes and wasps.
+              Children's safety is our priority. We work when pupils are away, seal and trap first where possible, and tell you when rooms can be used again.
             </p>
           </div>
 
@@ -147,8 +147,7 @@ export default function ClientsPage() {
       <section className="py-16 md:py-24 bg-white border-y border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Brands That Trust Us</h2>
-            <p className="text-gray-600">A glimpse of our prestigious clientele who rely on our ISO-certified pest management.</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Organisations We Have Worked With</h2>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
