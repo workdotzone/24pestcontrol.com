@@ -58,5 +58,5 @@ and the business details checklist.
 
 Still to do before the site can rank well:
 
-- Rewrite service and area text in 24 Pest Control's own words (much of it is shared with another website).
+- Rewrite the area pages, and the shorter service pages, in more detail using real 24 Pest Control jobs.
 - Move images to 24 Pest Control's own ImageKit account.

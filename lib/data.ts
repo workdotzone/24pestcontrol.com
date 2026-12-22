@@ -8,6 +8,7 @@ import Menu from "@/models/Menu";
 import Location from "@/models/Location";
 import Blog from "@/models/Blog";
 import { SERVICE_CONTENT, findServiceContent } from "@/lib/content/services";
+import { isRetiredText, withoutRetiredText } from "@/lib/content/retired-text";
 import { GENERAL_FAQS, buildFaqList, buildGenericContent } from "@/lib/content/generic";
 import type { FaqItem, ServiceContent } from "@/lib/content/types";
 import { normalizeSlug } from "@/lib/site";
@@ -302,7 +303,14 @@ function fallbackServices(): PublicService[] {
   }));
 }
 
-function toPublicService(doc: Lean, index: number): PublicService | null {
+/** Database record without the old copied text on the rewritten core services (see lib/content/retired-text.ts). */
+function currentText(doc: Lean): Lean {
+  const curated = findServiceContent(normalizeSlug(doc.slug));
+  return curated ? withoutRetiredText(curated.slug, doc) : doc;
+}
+
+function toPublicService(rawDoc: Lean, index: number): PublicService | null {
+  const doc = currentText(rawDoc);
   const rawSlug = normalizeSlug(doc.slug);
   const title = str(doc.title).trim();
   if (!rawSlug || !title) return null;
@@ -337,7 +345,7 @@ export async function getServices(): Promise<PublicService[]> {
   return services.length ? services.sort((a, b) => a.order - b.order) : fallbackServices();
 }
 
-/** Full service page data, with curated + admin content merged and exactly 12 FAQs. */
+/** Full service page data, with curated + admin content merged and up to 12 FAQs. */
 export async function getServiceDetail(rawSlug: string): Promise<ServiceDetail | null> {
   const slug = normalizeSlug(rawSlug);
   if (!slug) return null;
@@ -347,8 +355,9 @@ export async function getServiceDetail(rawSlug: string): Promise<ServiceDetail |
   // Exact DB match first; otherwise an alias (e.g. /services/rat-control) resolves to the DB record
   // of the same service (e.g. slug "rodent-control"), and the page redirects to that canonical slug.
   const candidates = new Set([slug, ...(curated ? [curated.slug, ...(curated.aliases ?? [])] : [])]);
-  const doc = docs?.find((d) => normalizeSlug(d.slug) === slug)
+  const rawDoc = docs?.find((d) => normalizeSlug(d.slug) === slug)
     ?? docs?.find((d) => candidates.has(normalizeSlug(d.slug)));
+  const doc = rawDoc && currentText(rawDoc);
 
   // Not in the database and no curated content → genuine 404.
   // Curated core services always resolve (even if missing from the DB) so long-indexed URLs never break.
@@ -392,6 +401,7 @@ export async function getServiceDetail(rawSlug: string): Promise<ServiceDetail |
     : [];
   const managerFaqs: FaqItem[] = (faqRows ?? [])
     .filter((row) => normalizeSlug(row.serviceSlug) === base.slug || (curated && curated.aliases?.includes(normalizeSlug(row.serviceSlug))))
+    .filter((row) => !curated || !isRetiredText(curated.slug, "faq", `${row.question} ${row.answer}`))
     .map(({ question, answer }) => ({ question, answer }));
 
   const customBody = str(doc?.fullContent).trim();
@@ -402,7 +412,8 @@ export async function getServiceDetail(rawSlug: string): Promise<ServiceDetail |
     ...base,
     content,
     customBody: showCustomBody ? customBody : undefined,
-    faqs: buildFaqList([dbFaqs, managerFaqs, content.faqs], 12),
+    // Core services have enough FAQs of their own; other services are topped up to 12 with general ones.
+    faqs: buildFaqList([dbFaqs, managerFaqs, content.faqs], curated ? Math.min(12, dbFaqs.length + managerFaqs.length + content.faqs.length) : 12),
     fromDatabase: Boolean(doc),
   };
 }
