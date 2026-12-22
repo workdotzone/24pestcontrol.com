@@ -93,14 +93,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const pageLinks: NavLink[] = menu
     .filter((m) => m.category === "Page" && !["/", "/about", "/contact", "/book-now", "/services"].includes(m.href))
     .map((m) => ({ name: m.name, href: m.href }));
-  // Service pages that are not in Admin → Services: without these links nothing on the site points to them.
-  const legacyServiceLinks: NavLink[] = [
-    { name: "Home Pest Control", href: "/home-pest-control" },
-    { name: "Herbal Pest Control", href: "/herbal-pest-control" },
-    { name: "Honey Bee Removal", href: "/honey-bee-control" },
-    { name: "Lizard Control", href: "/lizard-pest-control" },
-  ].filter((l) => !extraServiceLinks.some((s) => s.href === l.href));
-  const allServiceLinks = [...serviceLinks, ...extraServiceLinks, ...legacyServiceLinks];
+  const allServiceLinks = [...serviceLinks, ...extraServiceLinks];
 
   const schema = {
     "@context": "https://schema.org",

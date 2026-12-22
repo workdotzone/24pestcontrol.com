@@ -123,6 +123,10 @@ const ADMIN_SERVICE_PAGES: Record<string, string> = {
   "spider-pest-control": "/services/spider-control",
   "commercial-pest-control": "/services/commercial-pest-control",
   "dog-ticks-control": "/services/tick-and-flea-control",
+  "lizard-pest-control": "/services/lizard-control",
+  "herbal-pest-control": "/services/herbal-pest-control",
+  "home-pest-control": "/services/general-pest-control",
+  "honey-bee-control": "/services/beehive-wasp-removal",
 };
 for (const c of EXTRA_FAMILIES) FAMILIES.set(c.slug, { ...c, label: LABELS[c.slug] ?? c.title, servicePage: ADMIN_SERVICE_PAGES[c.slug] });
 
@@ -324,16 +328,10 @@ export function areaOf(localitySlug: string) {
  * Duplicate service pages redirect to the one page that should rank for that service:
  *  - "near me" keyword pages (/termite-control-near-me, /tick-exterminator-near-me …) → the service's page
  *  - legacy service roots that copy a /services/* page (/cockroach-pest-control → /services/cockroach-control)
- *  - spelling twins (/residential-pest-control → /home-pest-control)
+ *  - spelling twins (/residential-pest-control → /services/general-pest-control), through their family
  * Returns the public slug (no leading "/") or undefined to keep the page.
  */
-const SERVICE_TWINS: Record<string, string> = {
-  "residential-pest-control": "home-pest-control",
-  "pest-control-herbal": "herbal-pest-control",
-  "honey-bee-pest-control": "honey-bee-control",
-};
 const FAMILY_ROOT: Record<string, string> = {
-  "honey-bee-control": "honey-bee-control",
   "wildlife-control": "services",
   "pest-control": "services",
 };
@@ -341,7 +339,6 @@ function serviceRedirect(c: Classified): string | undefined {
   if (c.kind !== "service" && c.kind !== "keyword") return undefined;
   const s = c.decoded.toLowerCase();
   if (["about-us", "booknow", "contact", "services", "testimonials"].includes(s)) return undefined;
-  if (SERVICE_TWINS[s]) return SERVICE_TWINS[s];
   const servicePage = FAMILIES.get(c.family ?? "")?.servicePage;
   if (servicePage) return servicePage.slice(1);
   if (c.kind === "keyword") return FAMILY_ROOT[c.family ?? ""] ?? "services";
