@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "indexnow": "node scripts/indexnow.mjs",
+    "test:in-redirects": "node scripts/test-in-redirects.mjs",
     "seed": "node scripts/seed-from-snapshot.mjs"
   },
   "dependencies": {

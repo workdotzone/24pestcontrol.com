@@ -3,7 +3,9 @@ import type { NextRequest } from "next/server";
 import { isAdminRequest, isSameOriginRequest } from "@/lib/adminSession";
 import { SERVICE_ALIASES } from "@/lib/content/aliases";
 import { SERVICE_CONTENT } from "@/lib/content/services";
+import { inTarget, isInHost } from "@/lib/in-redirects";
 import { areaPageFor, legacyTarget } from "@/lib/legacy/engine";
+import { SITE_URL } from "@/lib/site";
 
 const publicAdminApiPaths = new Set([
   "/api/admin/login",
@@ -189,7 +191,24 @@ async function seoGuards(request: NextRequest) {
   return notFoundRewrite(request);
 }
 
+/** The old 24pestcontrol.in site: redirect to the matching page here, or say the page is gone / unknown. */
+function oldDomainResponse(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  // Kept open so search engines can crawl the redirects.
+  if (pathname === "/robots.txt") return new NextResponse("User-agent: *\nAllow: /\n", { headers: { "Content-Type": "text/plain" } });
+
+  const target = inTarget(pathname);
+  if (typeof target === "string") return NextResponse.redirect(`${SITE_URL}${target}${search}`, 301);
+  const message = target === 410 ? "This page has been removed." : "Page not found.";
+  return new NextResponse(
+    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${message}</title><p>${message} Visit <a href="${SITE_URL}/">24 Pest Control</a>.</p></html>`,
+    { status: target, headers: { "Content-Type": "text/html; charset=utf-8" } },
+  );
+}
+
 export async function proxy(request: NextRequest) {
+  if (isInHost(request.headers.get("host"))) return oldDomainResponse(request);
+
   const { pathname } = request.nextUrl;
   const isAdminApi = pathname.startsWith("/api/admin/");
   const isAdminPage = pathname === "/admin" || pathname.startsWith("/admin/");
@@ -226,6 +245,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Every path on the old .in domain (must be a literal: Next reads it at build time)
+    { source: "/:path*", has: [{ type: "host", value: "(?:www\\.)?24pestcontrol\\.in" }] },
     "/admin/:path*",
     "/api/admin/:path*",
     "/services/:path*",
