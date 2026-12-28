@@ -8,6 +8,9 @@ const imageKitHost = (() => {
   }
 })();
 
+// These run before proxy.ts, which answers everything on the old .in domain itself (lib/in-redirects.ts).
+const missing = [{ type: "host" as const, value: "(?:www\\.)?24pestcontrol\\.in" }];
+
 const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
@@ -30,10 +33,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/home", destination: "/", permanent: true },
-      { source: "/locations", destination: "/service-locations", permanent: true },
-      { source: "/index.php", destination: "/", permanent: true },
-      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/home", destination: "/", permanent: true, missing },
+      { source: "/locations", destination: "/service-locations", permanent: true, missing },
+      { source: "/index.php", destination: "/", permanent: true, missing },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true, missing },
     ];
   },
   async headers() {
