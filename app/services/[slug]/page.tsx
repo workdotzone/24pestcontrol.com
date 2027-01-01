@@ -1,3 +1,4 @@
+import UpdatedDate from "@/components/ui/UpdatedDate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -126,8 +127,6 @@ export default async function ServicePage({ params }: Props) {
     ...otherServices,
   ].filter((s, i, arr) => s && arr.findIndex((x) => x!.slug === s.slug) === i).slice(0, 3) as typeof otherServices;
 
-  const lastUpdated = service.updatedAt ? new Date(service.updatedAt) : null;
-
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -215,6 +214,7 @@ export default async function ServicePage({ params }: Props) {
             <p id="quick-answer" className="mt-5 max-w-2xl text-base leading-relaxed text-green-50 sm:text-lg">
               {content.quickAnswer}
             </p>
+            <UpdatedDate date={service.updatedAt} className="mt-3 text-sm text-green-100" />
 
             {reviewData.stats.count > 0 && (
               <a href="#reviews" className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm ring-1 ring-white/20 hover:bg-white/15">
@@ -369,9 +369,6 @@ export default async function ServicePage({ params }: Props) {
             <UserCheck size={28} className="shrink-0 text-green-700" aria-hidden="true" />
             <p>
               Published by <strong className="text-gray-900">{SITE.name}</strong>, Bandra East. Something here not right? Call {SITE.phoneDisplay} and we will correct it. Products are used as per their registered label directions.
-              {lastUpdated && (
-                <> Last updated <time dateTime={service.updatedAt}>{lastUpdated.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}</time>.</>
-              )}
             </p>
           </aside>
         </article>

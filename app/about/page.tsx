@@ -9,6 +9,7 @@ import Clients from "@/components/home/Clients";
 import PageFaqSection from "@/components/faq/PageFaqSection";
 import { JsonLd } from "@/components/faq/FaqAccordion";
 import { getClients, getLocations, getServices } from "@/lib/data";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { BUSINESS_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
 
 const pageTitle = "About 24 Pest Control | Pest Control in Mumbai";
@@ -97,6 +98,7 @@ export default async function AboutPage() {
         url: aboutUrl,
         name: pageTitle,
         description: pageDescription,
+        dateModified: PAGE_UPDATED["/about"],
         inLanguage: "en-IN",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": BUSINESS_ID },

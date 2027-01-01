@@ -1,3 +1,4 @@
+import UpdatedDate from "@/components/ui/UpdatedDate";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -150,6 +151,7 @@ export default async function LegacyPage({ params }: Props) {
       author: { "@id": ORG_ID },
       publisher: { "@id": ORG_ID },
       mainEntityOfPage: { "@id": `${url}#webpage` },
+      ...(model.dateModified ? { dateModified: model.dateModified } : {}),
       inLanguage: "en-IN",
     });
   }
@@ -191,14 +193,7 @@ export default async function LegacyPage({ params }: Props) {
             </p>
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{model.h1}</h1>
             <p id="quick-answer" className="mt-5 max-w-2xl text-base leading-relaxed text-green-50 sm:text-lg">{model.quickAnswer}</p>
-            {model.dateModified && (
-              <p className="mt-3 text-sm text-green-100">
-                Last updated{" "}
-                <time dateTime={model.dateModified}>
-                  {new Date(`${model.dateModified}T00:00:00+05:30`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}
-                </time>
-              </p>
-            )}
+            <UpdatedDate date={model.dateModified} className="mt-3 text-sm text-green-100" />
             {reviewData.stats.count > 0 && (
               <a href={ownText ? "/testimonials" : "#reviews"} className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm ring-1 ring-white/20 hover:bg-white/15">
                 <Stars rating={reviewData.stats.average} size={15} />

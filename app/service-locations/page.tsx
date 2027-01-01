@@ -3,6 +3,7 @@ import PageFaqSection from "@/components/faq/PageFaqSection";
 import { ArrowRight, BadgeCheck, Building2, CheckCircle2, MapPin, PhoneCall, ShieldCheck, Star } from "lucide-react";
 import SmartImage from "@/components/ui/SmartImage";
 import { getClients, getLocations, getReviews, getServices } from "@/lib/data";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { SITE_URL } from "@/lib/site";
 
 export default async function ServiceLocationsPage() {
@@ -23,6 +24,7 @@ export default async function ServiceLocationsPage() {
     "name": "Pest Control Service Locations in Mumbai and Maharashtra",
     "description": "Find eco-friendly pest control services in Mumbai, Thane, Navi Mumbai and nearby Maharashtra locations.",
     "url": `${SITE_URL}/service-locations`,
+    "dateModified": PAGE_UPDATED["/service-locations"],
     "inLanguage": "en-IN",
     "publisher": { "@id": `${SITE_URL}/#organization` },
     "mainEntity": {

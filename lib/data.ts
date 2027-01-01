@@ -1,3 +1,4 @@
+import { SERVICES_UPDATED, latestDate } from "@/lib/page-dates";
 import { cacheLife, cacheTag } from "next/cache";
 import dbConnect from "@/lib/db";
 import Service from "@/models/Service";
@@ -411,6 +412,8 @@ export async function getServiceDetail(rawSlug: string): Promise<ServiceDetail |
 
   return {
     ...base,
+    // The text lives partly in the code and partly in the database: use whichever changed last.
+    updatedAt: curated ? latestDate(base.updatedAt, SERVICES_UPDATED) : base.updatedAt,
     content,
     customBody: showCustomBody ? customBody : undefined,
     // Core services have enough FAQs of their own; other services are topped up to 12 with general ones.

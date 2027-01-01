@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { TAGS, getBlogs, getLocations, getReviews, getServiceDetail, getServiceSlugs } from "@/lib/data";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { classify, legacyHref, legacyLastModified, publishedSources } from "@/lib/legacy/engine";
 
@@ -162,7 +163,8 @@ export async function sitemapUrls(file: SitemapFile): Promise<SitemapUrl[]> {
   if (file === "pages") {
     // The reviews page is noindex while it has no reviews, so it is only listed once it does.
     const { stats } = await getReviews({ limit: 0 });
-    const core = STATIC_PAGES.filter((page) => stats.count > 0 || page.loc !== absoluteUrl("/testimonials"));
+    const core = STATIC_PAGES.filter((page) => stats.count > 0 || page.loc !== absoluteUrl("/testimonials"))
+      .map((page) => ({ ...page, lastmod: PAGE_UPDATED[new URL(page.loc).pathname] }));
     return dedupe([...core, ...legacyUrls("pages"), ...(await blogUrls())]);
   }
   if (file === "services") return dedupe([...(await servicesUrls()), ...legacyUrls("services")]);

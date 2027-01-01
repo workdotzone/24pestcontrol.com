@@ -16,6 +16,7 @@ import type { FaqItem, ServiceContent, ServiceFact, ServiceSection, ServiceStep 
 import { AREA_CONTENT, AREA_CONTENT_UPDATED } from "./area-content";
 import { EXTRA_FAMILIES } from "./families-extra";
 import { GUIDE_BY_SLUG, GUIDES, type GuideConfig } from "./guides";
+import { GUIDES_UPDATED, PAGE_UPDATED } from "@/lib/page-dates";
 import { REGIONS, TYPE_COPY, findLocalityType, findRegion, type LocalityType, type Region } from "./regions";
 import { GENERAL_FAQS } from "@/lib/content/generic";
 
@@ -521,6 +522,8 @@ export function siteIndex() {
 /** Link to a legacy page at its public URL (follows consolidation, so links never point at a redirect). */
 /** Real last-modified date of a published legacy page, or undefined when we don't know it. */
 export function legacyLastModified(c: Classified): string | undefined {
+  const own = PAGE_UPDATED[legacyHref(c.sourcePath)];
+  if (own || c.kind === "guide") return own ?? GUIDES_UPDATED;
   if (c.kind !== "local" || c.family !== "pest-control" || !c.localitySlug) return undefined;
   const custom = AREA_CONTENT[cleanSlug(c.localitySlug)];
   return custom ? (custom.updated ?? AREA_CONTENT_UPDATED) : undefined;
@@ -1147,5 +1150,6 @@ export function buildLegacyModel(slug: string): LegacyModel | null {
   // Hand-written area pages keep only their own FAQs; other pages are padded to 12 with general ones.
   if (model.kind === "local" && model.dateModified) return model;
   model.faqs = dedupe([...model.faqs, ...GENERAL_FAQS]).slice(0, 12);
+  model.dateModified ??= legacyLastModified(c);
   return model;
 }

@@ -12,6 +12,7 @@ import { getClients, getHomeFaqs, getReviews, getServices } from "@/lib/data";
 import { buildFaqList } from "@/lib/content/generic";
 import type { FaqItem } from "@/lib/content/types";
 import { AREA_CONTENT } from "@/lib/legacy/area-content";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { BUSINESS_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
 
 const title = "Pest Control in Bandra, Mumbai | 24 Pest Control";
@@ -62,6 +63,7 @@ export default async function Home() {
         url: homeUrl,
         name: title,
         description,
+        dateModified: PAGE_UPDATED["/"],
         inLanguage: "en-IN",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": BUSINESS_ID },

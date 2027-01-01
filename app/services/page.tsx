@@ -7,7 +7,9 @@ import FaqAccordion, { JsonLd, faqPageSchema } from "@/components/faq/FaqAccordi
 import { getReviews, getServices } from "@/lib/data";
 import { getFaqsForServicesOverview } from "@/lib/faqs";
 import { GENERAL_FAQS, buildFaqList } from "@/lib/content/generic";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { BUSINESS_ID, SITE, absoluteUrl } from "@/lib/site";
+import UpdatedDate from "@/components/ui/UpdatedDate";
 
 const pageTitle = "Pest Control Services in Mumbai";
 const pageDescription =
@@ -90,6 +92,7 @@ export default async function ServicesPage() {
         url,
         name: pageTitle,
         description: pageDescription,
+        dateModified: PAGE_UPDATED["/services"],
         inLanguage: "en-IN",
         about: { "@id": BUSINESS_ID },
         mainEntity: {
@@ -258,6 +261,7 @@ export default async function ServicesPage() {
             <h2 id="services-faq-heading" className="text-3xl font-bold text-gray-900">Frequently asked questions</h2>
           </div>
           <FaqAccordion faqs={faqs} group="services-faq" />
+          <UpdatedDate date={PAGE_UPDATED["/services"]} className="mt-10 text-center text-sm text-gray-600" />
         </div>
       </section>
 

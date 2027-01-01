@@ -3,7 +3,9 @@ import { AlertTriangle, ArrowRight, MapPin } from "lucide-react";
 import { AREA_CONTENT } from "@/lib/legacy/area-content";
 import { areaPageFor } from "@/lib/legacy/engine";
 import { Markdown } from "@/lib/markdown";
+import { PAGE_UPDATED } from "@/lib/page-dates";
 import { SITE } from "@/lib/site";
+import UpdatedDate from "@/components/ui/UpdatedDate";
 
 /** Text for the homepage's Bandra section. The homepage is the Bandra page (see HOME_AREAS in lib/legacy/engine.ts). */
 const bandra = AREA_CONTENT.bandra;
@@ -38,6 +40,7 @@ export default function BandraSection() {
           {bandra.intro.slice(0, 1).map((text) => <p key={text} className="mt-5 text-lg leading-8 text-gray-600">{text}</p>)}
           <p className="mt-3 text-lg leading-8 text-gray-600">Each kind of building has its own pest problems, so we inspect first and plan around what we find.</p>
           <p className="mt-4 leading-7 text-gray-700"><strong>Our office:</strong> {SITE.addressLine}. Please call before you visit, as the team may be out on jobs.</p>
+          <UpdatedDate date={PAGE_UPDATED["/"]} className="mt-4 text-sm text-gray-600" />
         </header>
 
         <dl className="mt-10 grid gap-4 md:grid-cols-3">
