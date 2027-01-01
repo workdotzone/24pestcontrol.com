@@ -6,7 +6,7 @@ import type { FaqItem } from "@/lib/content/types";
 const guide = [
   { Icon: Clock, title: "Treatment time", text: "Time varies with the pest, treatment plan and property size." },
   { Icon: ShieldCheck, title: "Preparation & precautions", text: "Your technician explains preparation, re-entry and any relevant precautions for occupants or pets." },
-  { Icon: MapPin, title: "Local Mumbai Coverage", text: "Scheduled visits are available across Mumbai, Thane, Navi Mumbai and Pune; confirm timing when booking." },
+  { Icon: MapPin, title: "Bandra and beyond", text: "Visits are available in Bandra and across Mumbai, Thane, Navi Mumbai and Pune; confirm timing when booking." },
 ];
 
 /** Homepage FAQ — server-rendered from the database (falls back to the built-in FAQs). */
@@ -24,11 +24,11 @@ export default function FAQ({ faqs }: { faqs: FaqItem[] }) {
               <span>Pest Control Knowledge Base</span>
             </div>
             <h2 id="faq-heading" className="text-3xl font-extrabold leading-tight tracking-tight text-[#063B00] sm:text-4xl lg:text-[42px]">
-              Pest Control <span className="bg-gradient-to-r from-[#266210] to-[#90B800] bg-clip-text text-transparent">FAQs</span> in Mumbai
+              Pest Control <span className="bg-gradient-to-r from-[#266210] to-[#90B800] bg-clip-text text-transparent">FAQs</span> for Bandra
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#063B00]/75 sm:text-lg">
               Clear, honest answers about chemical safety, pre-treatment preparation, service pricing, warranty terms, and follow-up visits for
-              residential and commercial <strong>pest control in Mumbai</strong>.
+              residential and commercial <strong>pest control in Bandra</strong>.
             </p>
             <aside aria-label="Quick pre-booking guide" className="mt-8 rounded-3xl border border-[#90B800]/30 bg-[#063B00] p-6 text-white shadow-xl sm:p-7">
               <div className="mb-5 flex items-center justify-between border-b border-[#90B800]/20 pb-4">
@@ -72,7 +72,7 @@ export default function FAQ({ faqs }: { faqs: FaqItem[] }) {
                 <p className="text-sm font-extrabold uppercase tracking-wider text-[#063B00]">Common Questions &amp; Expert Answers</p>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f9ec] px-3 py-1 text-xs font-bold text-[#266210]">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#266210]" aria-hidden="true" />
-                  <span>Updated for Mumbai Homes &amp; Offices</span>
+                  <span>For Bandra Homes &amp; Offices</span>
                 </span>
               </div>
               <FaqAccordion faqs={faqs} group="home-faq" />

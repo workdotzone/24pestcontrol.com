@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import BandraSection from "@/components/home/BandraSection";
 import HomeServices from "@/components/home/HomeServices";
 import AboutSection from "@/components/home/AboutSection";
 import Clients from "@/components/home/Clients";
@@ -8,11 +9,20 @@ import SeoContent from "@/components/SeoContent";
 import ReviewsSection from "@/components/reviews/ReviewsSection";
 import { JsonLd, faqPageSchema } from "@/components/faq/FaqAccordion";
 import { getClients, getHomeFaqs, getReviews, getServices } from "@/lib/data";
+import { buildFaqList } from "@/lib/content/generic";
+import type { FaqItem } from "@/lib/content/types";
+import { AREA_CONTENT } from "@/lib/legacy/area-content";
 import { BUSINESS_ID, SITE, SITE_URL, absoluteUrl } from "@/lib/site";
 
-const title = "Pest Control Services in Mumbai | 24 Pest Control";
+const title = "Pest Control in Bandra, Mumbai | 24 Pest Control";
 const description =
-  "Pest control for homes, housing societies and businesses in Mumbai, Thane and Navi Mumbai. Explore our services and request an inspection.";
+  "Pest control in Bandra West, Bandra East and BKC for flats, cottages, cafés and offices. Inspection first, written quote. Open 9 am to 9 pm, every day.";
+
+const BANDRA_FAQS: FaqItem[] = [
+  { question: "Which parts of Bandra do you cover?", answer: "All of it: Bandra West, Bandra East and BKC. That includes Pali Hill, Carter Road, Bandstand, Hill Road, Reclamation, Kalanagar and Kherwadi. Share your building name and the nearest landmark when you book." },
+  { question: "How much does pest control cost in Bandra?", answer: "It depends on the pest, the size of the property and the number of visits. A cockroach treatment in a flat and termite work in an old cottage are very different jobs. We inspect first and then give you a fixed price in writing." },
+  { question: "Can you come on a Sunday or in the evening?", answer: "Yes. We are open every day from 9 am to 9 pm. Call or WhatsApp +91 94246 66660 to ask which slots are free in Bandra." },
+];
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,19 +35,21 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     title,
     description,
-    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: "24 Pest Control — pest control services in Mumbai" }],
+    images: [{ url: SITE.defaultOgImage, width: 1200, height: 630, alt: "24 Pest Control — pest control in Bandra, Mumbai" }],
   },
   twitter: { card: "summary_large_image", title, description, images: [SITE.defaultOgImage] },
 };
 
 export default async function Home() {
-  const [services, reviewData, clients, faqs] = await Promise.all([
+  const [services, reviewData, clients, generalFaqs] = await Promise.all([
     getServices(),
     getReviews({ limit: 6 }),
     getClients(),
     getHomeFaqs(),
   ]);
   const featuredServices = services.slice(0, 12);
+  // Bandra questions first, then the ones managed in the admin.
+  const faqs = buildFaqList([BANDRA_FAQS, AREA_CONTENT.bandra.faqs, generalFaqs], 12);
 
   const homeUrl = `${SITE_URL}/`;
   const schema = {
@@ -70,11 +82,16 @@ export default async function Home() {
       {
         "@type": "Service",
         "@id": `${homeUrl}#service`,
-        name: "Pest control services in Mumbai",
+        name: "Pest control in Bandra",
         serviceType: "Pest control",
         url: homeUrl,
         provider: { "@id": BUSINESS_ID },
-        areaServed: { "@type": "City", name: "Mumbai", sameAs: "https://en.wikipedia.org/wiki/Mumbai" },
+        areaServed: {
+          "@type": "Place",
+          name: "Bandra",
+          sameAs: "https://en.wikipedia.org/wiki/Bandra",
+          containedInPlace: { "@type": "City", name: "Mumbai", sameAs: "https://en.wikipedia.org/wiki/Mumbai" },
+        },
         description,
       },
       faqPageSchema(faqs, homeUrl),
@@ -85,6 +102,7 @@ export default async function Home() {
     <>
       <JsonLd data={schema} />
       <Hero services={services} stats={reviewData.stats} />
+      <BandraSection />
       <HomeServices services={featuredServices} />
       <AboutSection />
       <Clients clients={clients} />

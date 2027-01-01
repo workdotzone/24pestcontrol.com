@@ -244,8 +244,8 @@ const REGION_PARENT: Record<string, string | null> = {
   mmr: null, outside: "gone",
 };
 const SERVICE_AREAS_HUB = "pest-control-service-areas";
-/** The homepage is the "pest control in Mumbai" page; HOME ("") as a public slug means "/". */
-const HOME_AREA = "mumbai";
+/** The homepage is the "pest control in Bandra" page, and the city page leads there too; HOME ("") as a public slug means "/". */
+const HOME_AREAS: Record<string, string> = { bandra: "Bandra", mumbai: "Mumbai" };
 const MUMBAI_REGIONS = new Set(["south-mumbai", "central-mumbai", "western-suburbs", "eastern-suburbs"]);
 const HOME = "";
 
@@ -403,14 +403,15 @@ export function legacyRouting(): Routing {
     areaMain.set(key, target.get(decode(source).toLowerCase())!);
     areaName.set(key, prettyLocality(classify(source).localitySlug!));
   }
-  // "Pest control in Mumbai" belongs to the homepage (it ranked #1 there): the city page and every URL that
-  // led to it redirect to "/" instead of competing with the homepage for the same search.
-  const homeSource = mainSource.get(HOME_AREA);
-  if (homeSource) {
+  // "Pest control in Bandra" belongs to the homepage (the owner's main area, Jan 2027): the Bandra page, the city
+  // page and every URL that led to them redirect to "/" instead of competing with it for the same search.
+  for (const [area, name] of Object.entries(HOME_AREAS)) {
+    const homeSource = mainSource.get(area);
+    if (!homeSource) continue;
     published.delete(target.get(decode(homeSource).toLowerCase())!);
     target.set(decode(homeSource).toLowerCase(), HOME);
-    areaMain.set(HOME_AREA, HOME);
-    areaName.set(HOME_AREA, "Mumbai");
+    areaMain.set(area, HOME);
+    areaName.set(area, name);
   }
   for (const key of groups.keys()) {
     if (areaMain.has(key)) continue;

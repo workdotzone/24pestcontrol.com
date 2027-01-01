@@ -9,12 +9,12 @@ import { getFaqsForServicesOverview } from "@/lib/faqs";
 import { GENERAL_FAQS, buildFaqList } from "@/lib/content/generic";
 import { BUSINESS_ID, SITE, absoluteUrl } from "@/lib/site";
 
-const pageTitle = "All Pest Control Treatments & Services — Termite, Cockroach, Bed Bug & More";
+const pageTitle = "Pest Control Services in Mumbai";
 const pageDescription =
   "Pest control services in Mumbai, Thane, Navi Mumbai and Pune: cockroach, termite, bed bug, rodent, mosquito and wood borer treatment. Free inspection.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${pageTitle.split(" — ")[0]} | ${SITE.name}` },
+  title: { absolute: `${pageTitle} | ${SITE.name}` },
   description: pageDescription,
   keywords: [
     "pest control services in Mumbai",
@@ -132,7 +132,7 @@ export default async function ServicesPage() {
             <Leaf size={16} /> Targeted, low-odour pest management
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6">
-            All Pest Control Treatments
+            Pest Control Services in Mumbai
           </h1>
           <p className="text-lg md:text-xl text-green-100 max-w-3xl mx-auto mb-8 leading-relaxed">
             From termites and cockroaches to bed bugs, rodents, mosquitoes and wood borers — targeted treatments with registered products, a free inspection and a written warranty.

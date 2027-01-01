@@ -4,7 +4,7 @@ import { ArrowUpRight, Building2, CheckCircle2, ClipboardCheck, FileText, Home, 
 import { SERVICE_AREAS, areaPageFor } from "@/lib/legacy/engine";
 import { SITE } from "@/lib/site";
 
-/** Every area page, grouped by region (the city itself is this homepage, so it is left out). */
+/** Every area page, grouped by region (Bandra and the city itself lead to this homepage, so they are left out). */
 function areaGroups() {
   return Object.entries(SERVICE_AREAS)
     .filter(([region]) => region !== "City")
@@ -76,14 +76,14 @@ export default function AboutSection() {
           <div className="lg:col-span-8">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#90B800]/40 bg-[#063B00] px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#E1E100]">
               <ShieldCheck className="h-4 w-4 text-[#90B800]" aria-hidden="true" />
-              <span>Trusted Pest Control Company in Mumbai</span>
+              <span>Bandra first, and across Mumbai</span>
             </div>
             <h2 id="about-heading" className="text-3xl font-extrabold leading-tight tracking-tight text-[#063B00] sm:text-4xl lg:text-5xl">
               Why Choose <span className="bg-gradient-to-r from-[#266210] to-[#90B800] bg-clip-text text-transparent">{SITE.name}</span> for Your Home &amp; Business
             </h2>
             <p itemProp="description" className="mt-5 max-w-3xl text-base leading-relaxed text-[#063B00]/80 sm:text-lg">
-              <strong>{SITE.name}</strong> delivers reliable, odourless, and inspection-backed pest management across{" "}
-              <strong>Mumbai, Thane, Navi Mumbai, and Pune</strong>. From residential flats and housing societies to high-compliance commercial
+              <strong>{SITE.name}</strong> delivers reliable, odourless, and inspection-backed pest management in{" "}
+              <strong>Bandra</strong>, and across Mumbai, Thane, Navi Mumbai and Pune. From residential flats and housing societies to high-compliance commercial
               kitchens and offices, every treatment is engineered for long-term elimination and occupant safety.
             </p>
           </div>
@@ -129,7 +129,7 @@ export default function AboutSection() {
               <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#063B00]/10 lg:col-span-6 lg:aspect-auto lg:h-full lg:min-h-[440px]">
                 <Image
                   src="/residentialpest.webp"
-                  alt="Residential pest control treatment for homes and apartments in Mumbai"
+                  alt="Residential pest control treatment for homes and apartments in Bandra, Mumbai"
                   fill
                   sizes="(max-width: 1024px) 100vw, 640px"
                   className="object-cover transition-transform duration-700 hover:scale-105"
@@ -143,7 +143,7 @@ export default function AboutSection() {
               <div className="p-8 sm:p-10 lg:col-span-6 lg:p-12">
                 <p className="mb-2 text-xs font-extrabold uppercase tracking-widest text-[#266210]">Home Protection Plans</p>
                 <h3 className="mb-4 text-2xl font-extrabold leading-tight text-[#063B00] sm:text-3xl lg:text-4xl">
-                  Residential <span className="text-[#266210]">Pest Control</span> in Mumbai
+                  Residential <span className="text-[#266210]">Pest Control</span> in Bandra
                 </h3>
                 <p className="mb-8 text-base leading-relaxed text-[#063B00]/75">
                   Protect your family, kitchen, and wooden furniture with odourless, targeted home pest control. Our technicians guide you on simple
@@ -213,7 +213,7 @@ export default function AboutSection() {
                 <span>Local Service Coverage</span>
               </div>
               <h3 id="areas-heading" className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl lg:text-4xl">
-                Pest Control in Mumbai: <span className="text-[#E1E100]">Areas We Serve</span>
+                Outside Bandra: <span className="text-[#E1E100]">Other Areas We Serve</span>
               </h3>
               <p className="mt-3 text-base leading-relaxed text-white/75">
                 We visit South Mumbai, Western Suburbs, Eastern Suburbs, Thane, Navi Mumbai, Mira Road–Vasai–Virar, and Pune.

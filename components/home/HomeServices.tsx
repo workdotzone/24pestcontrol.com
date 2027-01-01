@@ -37,7 +37,7 @@ export default function HomeServices({ services }: { services: PublicService[] }
               <span>{SITE.name} · Residential &amp; Commercial</span>
             </div>
             <h2 id="services-heading" itemProp="name" className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Specialized <span className="text-[#E1E100]">Pest Control Services</span> in Mumbai
+              <span className="text-[#E1E100]">Pest Control Services</span> in Bandra
             </h2>
             <p itemProp="description" className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
               Scientific inspection, targeted gel and herbal treatments, and preventive barrier protection for apartments, villas, offices, restaurants, and housing societies.
@@ -63,7 +63,7 @@ export default function HomeServices({ services }: { services: PublicService[] }
           >
             <meta itemProp="position" content="1" />
             <div itemProp="item" itemScope itemType="https://schema.org/Service" className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
-              <meta itemProp="areaServed" content="Mumbai" />
+              <meta itemProp="areaServed" content="Bandra, Mumbai" />
               <Link
                 href={`/services/${featured.slug}`}
                 tabIndex={-1}
@@ -120,7 +120,7 @@ export default function HomeServices({ services }: { services: PublicService[] }
                   itemType="https://schema.org/Service"
                   className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#90B800]/25 bg-[#266210]/30 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-[#E1E100]/75 hover:bg-[#266210]/50"
                 >
-                  <meta itemProp="areaServed" content="Mumbai" />
+                  <meta itemProp="areaServed" content="Bandra, Mumbai" />
                   <Link
                     href={`/services/${service.slug}`}
                     tabIndex={-1}

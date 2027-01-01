@@ -19,13 +19,13 @@ export default function Hero({ services, stats }: { services: PublicService[]; s
         <div className="max-w-2xl">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90">
             <MapPin size={16} className="text-[#E1E100]" aria-hidden="true" />
-            Serving Mumbai, Thane &amp; Navi Mumbai
+            Bandra West · Bandra East · BKC
           </p>
           <h1 className="text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            <span className="text-[#E1E100]">Pest Control Services</span> in Mumbai
+            <span className="text-[#E1E100]">Pest Control in Bandra</span>, Mumbai
           </h1>
           <p id="home-summary" className="mt-6 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
-            Pest control for homes, housing societies and businesses in Mumbai, Thane and Navi Mumbai. Explore our services and request an inspection.
+            24 Pest Control treats cockroaches, termites, bed bugs, rats and mosquitoes in Bandra flats, cottages, cafés and offices. We inspect first, explain the treatment and give you a fixed price in writing. Open every day, 9 am to 9 pm. We also serve the rest of Mumbai, Thane and Navi Mumbai.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
