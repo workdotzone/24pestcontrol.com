@@ -19,6 +19,7 @@ const description =
   "Pest control in Bandra West, Bandra East and BKC for flats, cottages, cafés and offices. Inspection first, written quote. Open 9 am to 9 pm, every day.";
 
 const BANDRA_FAQS: FaqItem[] = [
+  { question: "Where is your office in Bandra?", answer: `${SITE.addressLine}. We are open every day from 9 am to 9 pm. Please call +91 94246 66660 before you visit.` },
   { question: "Which parts of Bandra do you cover?", answer: "All of it: Bandra West, Bandra East and BKC. That includes Pali Hill, Carter Road, Bandstand, Hill Road, Reclamation, Kalanagar and Kherwadi. Share your building name and the nearest landmark when you book." },
   { question: "How much does pest control cost in Bandra?", answer: "It depends on the pest, the size of the property and the number of visits. A cockroach treatment in a flat and termite work in an old cottage are very different jobs. We inspect first and then give you a fixed price in writing." },
   { question: "Can you come on a Sunday or in the evening?", answer: "Yes. We are open every day from 9 am to 9 pm. Call or WhatsApp +91 94246 66660 to ask which slots are free in Bandra." },

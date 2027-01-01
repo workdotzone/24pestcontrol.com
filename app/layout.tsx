@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/favicon.ico", sizes: "64x64" }, { url: "/favicon.svg?v=2", type: "image/svg+xml" }], apple: "/logo-24pestcontrol.svg" },
   other: {
     "geo.region": "IN-MH",
-    "geo.placename": "Mumbai",
+    "geo.placename": "Bandra East, Mumbai",
     "geo.position": `${SITE.geo.latitude};${SITE.geo.longitude}`,
     ICBM: `${SITE.geo.latitude}, ${SITE.geo.longitude}`,
   },

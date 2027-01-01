@@ -43,16 +43,11 @@
       "paymentAccepted": "Cash, UPI, Bank transfer",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "301, Regency Tower, Linking Road, Andheri West",
+        "streetAddress": "Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East",
         "addressLocality": "Mumbai",
         "addressRegion": "Maharashtra",
-        "postalCode": "400053",
+        "postalCode": "400051",
         "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 19.1363,
-        "longitude": 72.8277
       },
       "openingHoursSpecification": [
         {
@@ -86,6 +81,11 @@
       ],
       "parentOrganization": {
         "@id": "https://24pestcontrol.com/#organization"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 19.05746,
+        "longitude": 72.84718
       }
     }
   ]

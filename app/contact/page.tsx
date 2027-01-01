@@ -89,7 +89,7 @@ export default function ContactPage() {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 text-lg mb-1">Head Office</h3>
+                  <h3 className="font-bold text-gray-900 text-lg mb-1">Our Office</h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
                     {SITE.address.streetAddress},<br />
                     {SITE.address.addressLocality} - {SITE.address.postalCode}<br />
@@ -154,7 +154,7 @@ export default function ContactPage() {
       {/* 🟢 Full Width Google Map (Boosts Local SEO) */}
       <section className="w-full h-[400px] md:h-[500px] bg-gray-200 relative">
         <iframe 
-          src={`https://www.google.com/maps?q=${encodeURIComponent(`${SITE.name}, ${SITE.addressLine}`)}&output=embed`} 
+          src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`} 
           width="100%" 
           height="100%" 
           style={{ border: 0 }} 

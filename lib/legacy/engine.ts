@@ -665,7 +665,7 @@ const ANGLES: { test: RegExp; heading: string; body: string }[] = [
   { test: /treatment/, heading: "{Svc} treatment options compared", body: "Different situations call for different methods: **targeted baits and crack-and-crevice treatment** for indoor pests, **barrier treatments** for soil-borne pests like termites, **source reduction** for flies and mosquitoes, and **exclusion** for rodents. Your technician explains which applies after inspection." },
   { test: /specialist/, heading: "Why use a {pestl} specialist?", body: "Specialists know the habits of the pest — where it hides, how it spreads and what makes it come back — so treatment goes exactly where it is needed. That usually means fewer products, less disruption and longer-lasting results than general spraying." },
   { test: /service/, heading: "{Svc} service plans", body: "Choose a **one-time treatment** for a specific problem, or an **annual plan** with scheduled visits and free re-treatment between them. Housing societies and businesses usually prefer annual plans with documented visits." },
-  { test: /local/, heading: "Local {svcl} across Mumbai, Thane, Navi Mumbai and Pune", body: "We serve homes and businesses across the Mumbai region and Pune from our office in Andheri West, Mumbai. Use the area list on this page to find your locality." },
+  { test: /local/, heading: "Local {svcl} across Mumbai, Thane, Navi Mumbai and Pune", body: "We serve homes and businesses across the Mumbai region and Pune from our office in Bandra East, Mumbai. Use the area list on this page to find your locality." },
   { test: /vole|rabbit/, heading: "Voles and rabbits: what you’re probably seeing", body: "Voles and wild rabbits aren’t typical pests in Mumbai or Pune homes. What people usually see digging in gardens or running along walls are **field mice, house mice, shrews or bandicoot rats**. The fix is identification, removing food and shelter, sealing entry points and using bait stations or traps where appropriate." },
   { test: /yellow-jacket|hornet/, heading: "Yellow jackets, hornets and wasps in India", body: "“Yellow jacket” is an American name for social wasps. In Indian homes the usual culprits are **paper wasps and hornets** building nests under eaves, sunshades and AC units, and **honey bees or rock bees** building combs on balconies. The right removal method depends on which insect it is." },
   { test: /wildlife/, heading: "What wildlife control covers — and what it doesn’t", body: "We handle **rats, mice, bandicoots, bees and wasps**. Snakes, monkeys and other protected animals must be handled by the **Forest Department or a registered rescue organisation**. We can then help reduce the rodents and food sources that attracted them." },
@@ -902,7 +902,7 @@ function buildServiceOrKeyword(c: Classified): LegacyModel {
   const directory = regionDirectory(family.slug === "wildlife-control" ? "rodent-control" : family.slug === "ant-control" ? "pest-control" : family.slug);
   const faqs = dedupe([
     ...(isKeyword ? [
-      { question: `How do I find ${keywordText.toLowerCase().replace(/ near me$/, "")} near me?`, answer: `Use the area list on this page to find your locality, or call ${PHONE}. We serve Mumbai, Thane, Navi Mumbai and Pune from our office in Andheri West, Mumbai.` },
+      { question: `How do I find ${keywordText.toLowerCase().replace(/ near me$/, "")} near me?`, answer: `Use the area list on this page to find your locality, or call ${PHONE}. We serve Mumbai, Thane, Navi Mumbai and Pune from our office in Bandra East, Mumbai.` },
       { question: `Does 24 Pest Control offer ${family.label.toLowerCase()} near me?`, answer: `Yes, across Mumbai, Thane, Navi Mumbai and Pune. Each visit starts with a free inspection and a fixed written quote.` },
     ] : []),
     ...sample(r, family.faqs, 12),
@@ -1067,7 +1067,7 @@ function buildHub(c: Classified): LegacyModel {
   // service areas
   const m = hubBase(c, "Pest Control Service Areas", "Pest Control Service Areas — Mumbai, Thane, Navi Mumbai & Pune",
     "Find pest control in your locality: every area we serve across Mumbai, Thane, Navi Mumbai, Mira-Bhayandar, Vasai-Virar, Raigad and Pune.",
-    ["24 Pest Control is based in Andheri West, Mumbai, and serves homes and businesses across the Mumbai region and Pune. Find your locality below to see the services available there."]);
+    ["24 Pest Control is based in Bandra East, Mumbai, and serves homes and businesses across the Mumbai region and Pune. Find your locality below to see the services available there."]);
   const seen = new Set<string>();
   const groups: LinkGroup[] = [];
   for (const region of [...REGIONS, { key: "mmr", name: "Other Mumbai-region areas" } as Region]) {

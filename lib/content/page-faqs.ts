@@ -3,8 +3,8 @@ import type { FaqItem } from "./types";
 /** 12 page-specific FAQs for each core page (shown 6 + 6 and mirrored in FAQPage schema). */
 export const PAGE_FAQS: Record<string, FaqItem[]> = {
   about: [
-    { question: "Who is 24 Pest Control?", answer: "24 Pest Control is a pest control company based in Andheri West, Mumbai, serving homes, housing societies and businesses across Mumbai, Thane, Navi Mumbai and Pune." },
-    { question: "Where is the 24 Pest Control office?", answer: "Our office is at 301, Regency Tower, Linking Road, Andheri West, Mumbai 400053." },
+    { question: "Who is 24 Pest Control?", answer: "24 Pest Control is a pest control company based in Bandra East, Mumbai, serving homes, housing societies and businesses across Mumbai, Thane, Navi Mumbai and Pune." },
+    { question: "Where is the 24 Pest Control office?", answer: "Our office is at Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai, Maharashtra 400051." },
     { question: "Which areas does 24 Pest Control serve?", answer: "Mumbai (city and suburbs), Thane, Navi Mumbai, Mira-Bhayandar, Vasai-Virar and Pune. Call to confirm availability for other locations." },
     { question: "What makes your pest control “eco-friendly”?", answer: "We prioritise targeted, low-odour methods — gel baits, bait stations, crack-and-crevice treatment and proofing — and use registered products only where they are needed, strictly as per label directions." },
     { question: "How do I know who is coming to my home?", answer: "Ask for the technician’s name when you book, and check it before you let anyone in." },
@@ -20,7 +20,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     { question: "What is the 24 Pest Control phone number?", answer: "Call or WhatsApp +91 94246 66660." },
     { question: "What are your working hours?", answer: "Every day, 9:00 am to 9:00 pm, including Sundays." },
     { question: "What is your email address?", answer: "Email jitendra.gupta700@gmail.com and we’ll respond as soon as possible." },
-    { question: "Where is your office located?", answer: "301, Regency Tower, Linking Road, Andheri West, Mumbai, Maharashtra 400053." },
+    { question: "Where is your office located?", answer: "Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai, Maharashtra 400051." },
     { question: "Can I book on WhatsApp?", answer: "Yes. Send your name, area and the pest problem on WhatsApp to +91 94246 66660 and we’ll confirm a time." },
     { question: "What details should I share when I contact you?", answer: "Your name, phone number, locality, property type (flat, bungalow, office) and the pest you are seeing. Photos help too." },
     { question: "How soon will someone call me back?", answer: "Enquiries are answered during working hours (every day, 9 am to 9 pm). For anything urgent, please call directly." },

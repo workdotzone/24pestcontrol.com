@@ -2,7 +2,7 @@
 
 Website of **24 Pest Control**: pest control for homes, housing societies and businesses in Mumbai, Thane and Navi Mumbai.
 
-- Office: 301, Regency Tower, Linking Road, Andheri West, Mumbai 400053
+- Office: Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai, Maharashtra 400051
 - Phone / WhatsApp: +91 94246 66660
 - Hours: every day, 9 am – 9 pm
 - Business details used across the site live in one place: [`lib/site.ts`](lib/site.ts)

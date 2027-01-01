@@ -113,7 +113,7 @@ export default async function Footer({ services, locations }: { services: NavLin
               <p className="flex items-start gap-3">
                 <MapPin className="mt-1 shrink-0 text-[#90B800]" size={18} aria-hidden="true" />
                 <span>
-                  <strong className="mb-1 block font-medium text-white">Head office</strong>
+                  <strong className="mb-1 block font-medium text-white">Our office</strong>
                   {SITE.address.streetAddress},<br />{SITE.address.addressLocality} – {SITE.address.postalCode}, {SITE.address.addressRegion}
                 </span>
               </p>

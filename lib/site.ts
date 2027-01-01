@@ -24,15 +24,18 @@ export const SITE = {
   logoHeight: 887,
   defaultOgImage: "/og/default.jpg",
   address: {
-    streetAddress: "301, Regency Tower, Linking Road, Andheri West",
+    streetAddress: "Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East",
     addressLocality: "Mumbai",
     addressRegion: "Maharashtra",
-    postalCode: "400053",
+    postalCode: "400051",
     addressCountry: "IN",
   },
   /** One-line address for visible text. Keep identical to the Google Business Profile. */
-  addressLine: "301, Regency Tower, Linking Road, Andheri West, Mumbai, Maharashtra 400053",
-  geo: { latitude: 19.1363, longitude: 72.8277 },
+  addressLine: "Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai, Maharashtra 400051",
+  /** What the contact page map searches for: Google Maps knows the building, not the shop number. */
+  mapQuery: "Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai, Maharashtra 400051",
+  // The building's own pin on Google Maps (1 Jan 2027). Match it to the Google Business Profile pin once that exists.
+  geo: { latitude: 19.05746, longitude: 72.84718 },
   areaServed: ["Mumbai", "Thane", "Navi Mumbai", "Mira Road", "Bhayandar", "Vasai", "Virar", "Pune"],
   // Confirmed by the owner (21 Dec 2026): 9 am – 9 pm, all seven days.
   openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "21:00" },

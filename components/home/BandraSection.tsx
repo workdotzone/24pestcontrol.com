@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, MapPin } from "lucide-react";
 import { AREA_CONTENT } from "@/lib/legacy/area-content";
 import { areaPageFor } from "@/lib/legacy/engine";
 import { Markdown } from "@/lib/markdown";
+import { SITE } from "@/lib/site";
 
 /** Text for the homepage's Bandra section. The homepage is the Bandra page (see HOME_AREAS in lib/legacy/engine.ts). */
 const bandra = AREA_CONTENT.bandra;
@@ -31,11 +32,12 @@ export default function BandraSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="max-w-3xl">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-green-100 px-4 py-2 text-sm font-bold text-[#063B00]">
-            <MapPin size={16} aria-hidden="true" /> Our main service area
+            <MapPin size={16} aria-hidden="true" /> Based in Bandra East
           </p>
           <h2 id="bandra-heading" className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">Pest control for Bandra West, Bandra East and BKC</h2>
           {bandra.intro.slice(0, 1).map((text) => <p key={text} className="mt-5 text-lg leading-8 text-gray-600">{text}</p>)}
           <p className="mt-3 text-lg leading-8 text-gray-600">Each kind of building has its own pest problems, so we inspect first and plan around what we find.</p>
+          <p className="mt-4 leading-7 text-gray-700"><strong>Our office:</strong> {SITE.addressLine}. Please call before you visit, as the team may be out on jobs.</p>
         </header>
 
         <dl className="mt-10 grid gap-4 md:grid-cols-3">

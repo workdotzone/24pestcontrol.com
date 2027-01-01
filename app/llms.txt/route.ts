@@ -23,7 +23,7 @@ export async function GET() {
     "",
     "## Key facts",
     `- Business: ${SITE.name}, pest control company`,
-    `- Head office: ${SITE.address.streetAddress}, ${SITE.address.addressLocality} ${SITE.address.postalCode}, ${SITE.address.addressRegion}, India`,
+    `- Office: ${SITE.address.streetAddress}, ${SITE.address.addressLocality} ${SITE.address.postalCode}, ${SITE.address.addressRegion}, India`,
     `- Phone / WhatsApp: ${SITE.phone}`,
     `- Email: ${SITE.email}`,
     `- Hours: Every day (Monday–Sunday), 9:00–21:00 IST`,

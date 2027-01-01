@@ -356,7 +356,7 @@ export default async function LegacyPage({ params }: Props) {
           <aside className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 text-sm text-gray-600 sm:flex-row sm:items-center">
             <UserCheck size={28} className="shrink-0 text-green-700" aria-hidden="true" />
             <p>
-              Published by <strong className="text-gray-900">{SITE.name}</strong>, Andheri West. Something here not right for your building? Call {SITE.phoneDisplay} and tell us, and we will correct it.
+              Published by <strong className="text-gray-900">{SITE.name}</strong>, Bandra East. Something here not right for your building? Call {SITE.phoneDisplay} and tell us, and we will correct it.
             </p>
           </aside>
         </article>

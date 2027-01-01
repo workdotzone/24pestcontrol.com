@@ -5,24 +5,24 @@ Confirmed by the owner on 21 Dec 2026. Use these exact details **everywhere**: t
 | Field | Value |
 |---|---|
 | Business name | 24 Pest Control |
-| Address | 301, Regency Tower, Linking Road, Andheri West, Mumbai, Maharashtra 400053 |
+| Address | Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai, Maharashtra 400051 |
 | Phone | +91 94246 66660 |
 | WhatsApp | +91 94246 66660 → `https://wa.me/919424666660` |
 | Phone link | `tel:+919424666660` |
 | Website | https://24pestcontrol.com |
 | Email | jitendra.gupta700@gmail.com (chosen by the owner, 21 Dec 2026; ecofriendlypests.com also lists this address) |
 | Hours | Every day (Mon–Sun) 9:00 am – 9:00 pm ✅ *confirmed by the owner, 21 Dec 2026* |
-| Map pin | 19.1363, 72.8277 (from the .in site; match it to the Google Business Profile pin) |
+| Map pin | 19.05746, 72.84718 (the building on Google Maps; match it to the Google Business Profile pin) |
 | Areas served | Mumbai, Thane, Navi Mumbai |
 
 ## Replace on 24pestcontrol.com
 | Old (Eco-Friendly Pests' details) | New |
 |---|---|
-| D.N. Dube Road, Ratan Nagar, Dahisar (East), Mumbai 400068 | 301, Regency Tower, Linking Road, Andheri West, Mumbai 400053 |
+| D.N. Dube Road, Ratan Nagar, Dahisar (East), Mumbai 400068 | Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai 400051 |
 | +91-94533-94533 / `tel:+919453394533` | +91 94246 66660 / `tel:+919424666660` |
 | `wa.me/919453394533` | `wa.me/919424666660` |
 | Email | jitendra.gupta700@gmail.com (unchanged, by the owner's choice) |
-| Geo 19.2502, 72.8691 | 19.1363, 72.8277 |
+| Geo 19.2502, 72.8691 | 19.05746, 72.84718 |
 | GTM-NFQXMQH (shared container) | A new GTM container for 24 Pest Control only |
 
 ## Ready-made code
@@ -32,7 +32,7 @@ Confirmed by the owner on 21 Dec 2026. Use these exact details **everywhere**: t
 ```
 ## Key facts
 - Business: 24 Pest Control, pest control company
-- Head office: 301, Regency Tower, Linking Road, Andheri West, Mumbai 400053, Maharashtra, India
+- Head office: Shop 841, Samadhan Cooperative Housing Society, Siddharth Nagar, Bandra East, Mumbai 400051, Maharashtra, India
 - Phone / WhatsApp: +91 94246 66660
 - Email: jitendra.gupta700@gmail.com
 - Hours: Every day (Monday–Sunday), 9:00–21:00 IST
